@@ -1,0 +1,16 @@
+{
+  "name": "our-family-house",
+  "version": "1.0.0",
+  "description": "Our Family House \u2014 2D Cutesy Life wrapped for Android with Capacitor",
+  "private": true,
+  "scripts": {
+    "cap:add:android": "cap add android",
+    "cap:sync": "cap sync android",
+    "cap:open": "cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/cli": "^7.0.0",
+    "@capacitor/core": "^7.0.0"
+  }
+}
