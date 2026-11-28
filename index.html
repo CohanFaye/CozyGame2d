@@ -16,6 +16,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 .glass{background:rgba(36,28,52,.88);border:2px solid rgba(255,255,255,.16);border-radius:20px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 #top{position:absolute;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top,0px));display:flex;gap:8px;align-items:center;padding:8px 12px;z-index:5}
 #stars{font-weight:800;font-size:16px;color:#ffd166;white-space:nowrap}
+#dayBadge{font-weight:800;font-size:13px;color:#fce1ff;background:rgba(255,255,255,.1);padding:4px 9px;border-radius:14px;border:1px solid rgba(255,255,255,.14);font-variant-numeric:tabular-nums;white-space:nowrap;flex:none}
 #clockBox{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);padding:4px 8px;border-radius:14px;border:1px solid rgba(255,255,255,.14);flex:none}
 #digitalClock{font-weight:800;font-size:13px;color:#fffdf7;font-variant-numeric:tabular-nums;letter-spacing:.02em;white-space:nowrap}
 #phaseBadge{font-size:13px;line-height:1}
@@ -41,7 +42,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 .nrow u{display:block;flex:1;height:6px;border-radius:4px;background:#0007;overflow:hidden;text-decoration:none}
 .nrow u i{display:block;height:100%;width:72%;transition:width .4s;border-radius:4px}
 .nrow u.low{box-shadow:0 0 6px #ff6b6b}
-#hint{position:absolute;left:50%;transform:translateX(-50%);top:calc(68px + env(safe-area-inset-top,0px));font-size:12px;font-weight:600;color:#efe9ff;padding:5px 14px;z-index:4;pointer-events:none;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
+#hint{position:absolute;left:50%;transform:translateX(-50%);top:calc(68px + env(safe-area-inset-top,0px));font-size:12px;font-weight:600;color:#efe9ff;padding:5px 14px;z-index:4;pointer-events:none;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis;transition:opacity .25s ease}
 #actions{position:absolute;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:6;display:flex;gap:8px;align-items:center}
 #dropBtn{font-size:13px;font-weight:800;border:2px solid rgba(255,255,255,.22);border-radius:18px;padding:12px 14px;min-height:46px;background:rgba(56,47,82,.92);color:#fff;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3);transition:transform .15s,opacity .2s,background .2s;white-space:nowrap;touch-action:manipulation}
 #dropBtn.has-item{background:linear-gradient(180deg,#ff8fa3,#e04856);border-color:#ffd6e0;color:#fff}
@@ -107,7 +108,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 
 @media(max-width:540px){
   #stars{font-size:13px}
-  #digitalClock{font-size:11px}
+  #dayBadge,#digitalClock{font-size:11px}
   .tabs{gap:4px}
   .tabs button{padding:6px 6px;font-size:11px}
   #homeBtn,#focusBtn,#musicBtn{padding:6px 7px!important}
@@ -132,6 +133,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
   <div id="wrap"><canvas id="c"></canvas></div>
   <div id="top" class="glass">
     <span id="stars">⭐ 0</span>
+    <span id="dayBadge" title="Current in-game day">Day 1</span>
     <div id="clockBox" title="12-hour digital clock — controls day & night">
       <span id="digitalClock">9:00 AM</span>
       <span id="phaseBadge">☀️</span>
@@ -143,11 +145,11 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
       <button type="button" data-f="garden">🌷 Garden</button>
       <button type="button" data-f="down">🏡 Downstairs</button>
       <button type="button" data-f="up">🛏️ Upstairs</button>
-      <button id="focusBtn" type="button" title="Center on selected character (R)">🎯</button>
+      <button id="focusBtn" type="button" title="Reset follow camera zoom (R)">🎯</button>
       <button id="musicBtn" type="button" title="Toggle town tune (M)">🎵</button>
     </div>
   </div>
-  <div id="hint" class="glass">Tap to walk or interact · drag to pan · pinch/scroll to zoom · WASD/Arrows on PC</div>
+  <div id="hint" class="glass">Hint: Guinea pigs in the hallway love carrots, apples, and fresh hay!</div>
   <div id="bar" class="glass"></div>
   <div id="actions">
     <button id="dropBtn" type="button" disabled>🖐️ Drop item</button>
@@ -182,24 +184,28 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
     <h2 id="htpTitle"><span>📖 How to Play</span></h2>
     <div class="htp-body">
       <div class="htp-item">
-        <strong>🚶 Move & Explore</strong>
-        Tap or click anywhere to walk your selected character. Tap doors or stairs (or use the top floor tabs) to travel between 🌷 Garden, 🏡 Downstairs, and 🛏️ Upstairs. Drag to pan and pinch or scroll to zoom.
+        <strong>🚶 Move & Locked Follow Camera</strong>
+        The camera stays zoomed in and locked onto your selected character so you can see them clearly alongside surrounding rooms. Tap or click anywhere to walk, or tap doors and stairs to travel between 🌷 Garden, 🏡 Downstairs, and 🛏️ Upstairs.
       </div>
       <div class="htp-item">
         <strong>💖 Care & Interactions</strong>
         Tap family members to hug, high-five, share sweet words, or hand over items, tap Buttons & Gracie (cats) or the 6 guinea pigs in the hallway to pet or feed them, and tap beds or the bath to rest and clean up.
       </div>
       <div class="htp-item">
+        <strong>🗄️ Bedroom Chests of Drawers & Outfits</strong>
+        Head upstairs and tap a chest of drawers in the bedrooms or Kids' Room—when your selected character walks over, they randomly change into one of their 5 outfits (dresses, t-shirts, cardigans, and trousers).
+      </div>
+      <div class="htp-item">
         <strong>🎒 Cozy Bag & ⭐ Jobs</strong>
         Open 🎒 Bag (or press <b>B</b>) to spawn treats, toys, and instruments, and use 🖐️ Drop item when holding something. Complete the top job bar to earn ⭐ stars and unlock new items!
       </div>
       <div class="htp-item">
-        <strong>🕰️ 12-Hour Clock, Lamps & Curtains</strong>
-        Watch the 12-hour digital clock and toggle <b>1x / 12x</b> speed (or press <b>T</b>). Tap lamps and windows to toggle lights and curtains as day turns to evening and night.
+        <strong>🕰️ Day Counter, 12-Hour Clock, Lamps & Curtains</strong>
+        Track the in-game day and 12-hour clock, and toggle <b>1x / 12x</b> speed (or press <b>T</b>). Tap lamps and windows to toggle lights and curtains as day turns to evening and night.
       </div>
       <div class="htp-item">
         <strong>💻 PC Keyboard Shortcuts</strong>
-        Use <b>WASD / Arrow Keys</b> to walk, <b>1–5</b> to switch characters, <b>R</b> to recenter the camera, <b>M</b> to toggle music, and <b>Esc</b> to close modals.
+        Use <b>WASD / Arrow Keys</b> to walk, <b>1–5</b> to switch characters, <b>R</b> to reset zoom onto your character, <b>M</b> to toggle music, and <b>Esc</b> to close modals.
       </div>
     </div>
     <button id="htpClose" type="button">Got It!</button>
@@ -228,10 +234,105 @@ const WORLD_W = 800, WORLD_H = 500;
 const SAVE_KEY = 'fh_2d_v2';
 const BATH_POS = { x: 91, y: 462 };
 const BATH_EXIT = { x: 90, y: 405 };
+const DEFAULT_FOLLOW_ZOOM = 1.18;
+const MIN_FOLLOW_ZOOM = 0.95;
+const MAX_FOLLOW_ZOOM = 1.85;
 
-/* 12-Hour Digital Clock & Day/Night State (in game minutes, 0..1440; starts at 09:00 = 540) */
+let localStorageAvailable = true;
+function canUseLocalStorage() {
+  try {
+    const testKey = '__fh_storage_test__';
+    window.localStorage.setItem(testKey, '1');
+    window.localStorage.removeItem(testKey);
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+localStorageAvailable = canUseLocalStorage();
+
+/* 5 Distinct Outfits Per Character */
+const CHARACTER_OUTFITS = {
+  mummy: [
+    { label: 'Classic Tee', top: '#e04856', wwe: 1, card: null, pants: '#3b4d70', dress: 0 },
+    { label: 'Rose Dress', top: '#ff758f', wwe: 0, card: null, pants: '#3b4d70', dress: 1 },
+    { label: 'Teal & Trousers', top: '#2ec4b6', wwe: 0, card: null, pants: '#2b2d42', dress: 0 },
+    { label: 'Amber Cardigan', top: '#fff3b0', wwe: 0, card: '#e09f3e', pants: '#5c4d7d', dress: 0 },
+    { label: 'Lilac Dress', top: '#9b5de5', wwe: 0, card: null, pants: '#3b4d70', dress: 1 }
+  ],
+  mum: [
+    { label: 'Mint Cardigan', top: '#fff7fb', wwe: 0, card: '#36a89c', pants: '#2c2c38', dress: 0 },
+    { label: 'Aqua Dress', top: '#72efdd', wwe: 0, card: null, pants: '#2c2c38', dress: 1 },
+    { label: 'Apricot & Trousers', top: '#f4a261', wwe: 0, card: null, pants: '#3d5a80', dress: 0 },
+    { label: 'Coral Dress', top: '#f28482', wwe: 0, card: null, pants: '#2c2c38', dress: 1 },
+    { label: 'Sky Tee & Slacks', top: '#a8dadc', wwe: 0, card: null, pants: '#4a4e69', dress: 0 }
+  ],
+  eleanor: [
+    { label: 'Berry Dress', top: '#f04e98', wwe: 0, card: null, pants: '#32569e', dress: 1 },
+    { label: 'Sunny Tee & Jeans', top: '#ffbe0b', wwe: 0, card: null, pants: '#3a86ff', dress: 0 },
+    { label: 'Plum Twirl Dress', top: '#8338ec', wwe: 0, card: null, pants: '#32569e', dress: 1 },
+    { label: 'Mint Tee & Trousers', top: '#06d6a0', wwe: 0, card: null, pants: '#5e548e', dress: 0 },
+    { label: 'Citrus Dress', top: '#ff7b00', wwe: 0, card: null, pants: '#32569e', dress: 1 }
+  ],
+  isaac: [
+    { label: 'Blue Tee & Jeans', top: '#3c95f0', wwe: 0, card: null, pants: '#32569e', dress: 0 },
+    { label: 'Crimson Tee & Slacks', top: '#ef476f', wwe: 0, card: null, pants: '#264653', dress: 0 },
+    { label: 'Gold Tee & Trousers', top: '#ffd166', wwe: 0, card: null, pants: '#5c4d7d', dress: 0 },
+    { label: 'Emerald Tee & Jeans', top: '#06d6a0', wwe: 0, card: null, pants: '#2b2d42', dress: 0 },
+    { label: 'Tangerine & Navy', top: '#ff9f1c', wwe: 0, card: null, pants: '#1d3557', dress: 0 }
+  ],
+  tilly: [
+    { label: 'Violet Dress', top: '#945ce8', wwe: 0, card: null, pants: '#32569e', dress: 1 },
+    { label: 'Pink Tee & Trousers', top: '#ff5d8f', wwe: 0, card: null, pants: '#3d5a80', dress: 0 },
+    { label: 'Breeze Dress', top: '#4cc9f0', wwe: 0, card: null, pants: '#32569e', dress: 1 },
+    { label: 'Honey Tee & Slacks', top: '#ffb703', wwe: 0, card: null, pants: '#4a4e69', dress: 0 },
+    { label: 'Meadow Dress', top: '#52b788', wwe: 0, card: null, pants: '#32569e', dress: 1 }
+  ]
+};
+
+/* Rotating Gameplay Hints (every 30 seconds, no controls) */
+const GAME_HINTS = [
+  'Guinea pigs in the hallway love carrots, apples, and fresh hay!',
+  'Buttons and Gracie purr with joy when you bring them a fish treat.',
+  'Dinner plates appear on the kitchen table between 5:00 PM and 6:00 PM for a full meal.',
+  'Earn extra bonus stars by finishing a job while hunger and happiness are both high.',
+  'At 8:00 PM, Eleanor, Isaac, and Tilly head upstairs to their beds for the night.',
+  'Tap chests of drawers in the bedrooms or Kids’ Room to change into 5 different outfits!',
+  'Lamps and window curtains can be toggled on or off to brighten up cosy evening rooms.',
+  'Spend your earned stars in the Cozy Bag to unlock balloons, kites, paints, pizza, and a guitar!'
+];
+let currentHintIndex = 0;
+
+function updateRotatingHint() {
+  const hintEl = $('#hint');
+  if (!hintEl) return;
+  hintEl.style.opacity = '0.25';
+  setTimeout(() => {
+    hintEl.textContent = 'Hint: ' + GAME_HINTS[currentHintIndex % GAME_HINTS.length];
+    hintEl.style.opacity = '1';
+  }, 180);
+}
+
+setInterval(() => {
+  if (document.hidden) return;
+  currentHintIndex = (currentHintIndex + 1) % GAME_HINTS.length;
+  updateRotatingHint();
+}, 30000);
+
+/* Day Counter, 12-Hour Digital Clock & Day/Night State (in game minutes; starts at Day 1, 09:00 = 540) */
+let dayCount = 1;
 let gameMinutes = 9 * 60;
 let fastClock = false;
+
+function advanceGameMinutes(deltaMinutes) {
+  if (!Number.isFinite(deltaMinutes) || deltaMinutes <= 0) return;
+  const combined = gameMinutes + deltaMinutes;
+  if (combined >= 1440) {
+    const daysPassed = Math.floor(combined / 1440);
+    dayCount = Math.max(1, dayCount + daysPassed);
+  }
+  gameMinutes = ((combined % 1440) + 1440) % 1440;
+}
 
 function getHourFloat() {
   return (gameMinutes % 1440) / 60;
@@ -283,6 +384,10 @@ function getWindowLightStyle() {
 }
 
 function updateDigitalClock() {
+  const safeDay = Math.max(1, Math.floor(Number.isFinite(dayCount) ? dayCount : 1));
+  const dayEl = $('#dayBadge');
+  if (dayEl) dayEl.textContent = `Day ${safeDay}`;
+
   const totalMins = Math.floor(gameMinutes % 1440);
   const hour24 = Math.floor(totalMins / 60);
   const mins = totalMins % 60;
@@ -429,6 +534,10 @@ const wheek = (quick = false) => {
 const chime = () => [660, 830, 990, 1320].forEach((f, i) => tn(f, f * 1.01, 0.28, i * 0.09, 'sine', 0.16));
 const strum = () => [261.6, 329.6, 392.0, 523.3].forEach((f, i) => tn(f, f * 1.005, 0.42, i * 0.07, 'triangle', 0.15));
 const popSound = () => tn(420, 780, 0.08, 0, 'sine', 0.12);
+const wardrobeChime = () => {
+  initA();
+  [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tn(f, f * 1.01, 0.18, i * 0.065, 'triangle', 0.14));
+};
 const curtainSwish = isOpen => {
   initA();
   tn(isOpen ? 310 : 520, isOpen ? 560 : 280, 0.14, 0, 'triangle', 0.11);
@@ -488,8 +597,33 @@ CH.forEach(c => {
   c.resumeTimer = 0;
   c.autoBedtimeActive = false;
   c.manualWake = false;
+  c.outfitIndex = 0;
   C[c.id] = c; movers.push(c);
 });
+
+function applyOutfit(c, index) {
+  const list = CHARACTER_OUTFITS[c.id];
+  if (!list || !list.length) return;
+  const safeIdx = ((index % list.length) + list.length) % list.length;
+  const outfit = list[safeIdx];
+  c.outfitIndex = safeIdx;
+  c.top = outfit.top;
+  c.wwe = outfit.wwe || 0;
+  c.card = outfit.card || null;
+  c.pants = outfit.pants || '#32569e';
+  c.dress = outfit.dress || 0;
+  const scv = document.getElementById('selfie_' + c.id);
+  if (scv) drawCharacterSelfie(scv.getContext('2d'), c, scv.width);
+  return outfit;
+}
+
+function randomizeCharacterOutfit(c) {
+  const list = CHARACTER_OUTFITS[c.id];
+  if (!list || list.length <= 1) return applyOutfit(c, 0);
+  const candidates = list.map((_, idx) => idx).filter(idx => idx !== c.outfitIndex);
+  const pick = candidates[Math.floor(Math.random() * candidates.length)];
+  return applyOutfit(c, pick);
+}
 
 function drawCharacterSelfie(sctx, c, size = 34) {
   sctx.clearRect(0, 0, size, size);
@@ -643,6 +777,7 @@ const FUR = [
   { f: 'garden', x: 90, y: 370, w: 60, h: 60, sx: 170, sy: 420, say: 'Lovely old tree!', fx: { f: 15 }, ev: 'tree' },
   { f: 'garden', x: 130, y: 425, w: 60, h: 45, sx: 160, sy: 405, say: 'Smells so sweet!', fx: { f: 25 }, ev: 'flower' },
   { f: 'garden', x: 590, y: 420, w: 70, h: 45, sx: 620, sy: 400, say: 'Smells so sweet!', fx: { f: 25 }, ev: 'flower' },
+  { f: 'garden', x: 485, y: 270, w: 78, h: 56, sx: 465, sy: 340, say: 'Wheee! Down the slide!', fx: { f: 28 }, ev: 'pl', slide: true },
 
   { f: 'down', x: 410, y: 10, w: 50, h: 46, sx: 435, sy: 85, say: 'Yummy snack!', fx: { h: 30 }, ev: ['fridge', 'eat'] },
   { f: 'down', x: 20, y: 12, w: 380, h: 36, sx: 200, sy: 80, say: 'Cooking up a treat!', fx: { h: 25, f: 10 }, ev: 'eat' },
@@ -658,8 +793,10 @@ const FUR = [
   { f: 'up', x: 620, y: 30, w: 90, h: 140, sx: 570, sy: 100, say: 'Bouncy bed!', fx: { f: 28 }, ev: ['bed', 'nap'], bed: true },
   { f: 'up', x: 620, y: 190, w: 90, h: 140, sx: 570, sy: 260, say: 'Bouncy bed!', fx: { f: 28 }, ev: ['bed', 'nap'], bed: true },
   { f: 'up', x: 620, y: 350, w: 90, h: 140, sx: 570, sy: 420, say: 'Bouncy bed!', fx: { f: 28 }, ev: ['bed', 'nap'], bed: true },
-  { f: 'up', x: 200, y: 20, w: 80, h: 30, sx: 240, sy: 85, say: 'Cute outfit!', fx: { f: 22 }, ev: 'outfit' },
-  { f: 'up', x: 200, y: 455, w: 80, h: 30, sx: 240, sy: 415, say: 'Cute outfit!', fx: { f: 22 }, ev: 'outfit' }
+  { f: 'up', x: 200, y: 20, w: 80, h: 30, sx: 240, sy: 85, say: 'New outfit!', fx: { f: 16 }, ev: 'outfit', drawers: true },
+  { f: 'up', x: 200, y: 455, w: 80, h: 30, sx: 240, sy: 415, say: 'New outfit!', fx: { f: 16 }, ev: 'outfit', drawers: true },
+  { f: 'up', x: 504, y: 66, w: 28, h: 72, sx: 556, sy: 102, say: 'New outfit!', fx: { f: 16 }, ev: 'outfit', drawers: true },
+  { f: 'up', x: 504, y: 346, w: 28, h: 72, sx: 556, sy: 382, say: 'New outfit!', fx: { f: 16 }, ev: 'outfit', drawers: true }
 ];
 
 /* Doors & Stair Portals */
@@ -752,18 +889,69 @@ const fx = [], ripples = [], petHearts = [], steamPuffs = [];
 let bathCharacter = null, bathFurniture = null, tvGlowTimer = 0, kitchenSteamTimer = 0;
 
 const KIDS_BED_ASSIGNMENTS = [
-  { id: 'eleanor', furIndex: 15 },
-  { id: 'isaac', furIndex: 16 },
-  { id: 'tilly', furIndex: 17 }
+  { id: 'eleanor', furIndex: 16 },
+  { id: 'isaac', furIndex: 17 },
+  { id: 'tilly', furIndex: 18 }
 ];
 const KIDS_BED_APPROACHES = {
-  15: { x: 570, y: 100 },
-  16: { x: 570, y: 260 },
-  17: { x: 570, y: 420 }
+  16: { x: 570, y: 100 },
+  17: { x: 570, y: 260 },
+  18: { x: 570, y: 420 }
 };
 let wasKidsBedtimeWindow = false;
 
-const cam = { x: 400, y: 250, tx: 400, ty: 250, zoom: 1, baseScale: 1 };
+const cam = {
+  x: 120,
+  y: 193,
+  tx: 120,
+  ty: 193,
+  zoom: DEFAULT_FOLLOW_ZOOM,
+  baseScale: 1,
+  fly: null
+};
+
+function easeInOutCubic(t) {
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+}
+
+function getCharCameraTarget(c) {
+  if (!c) return { x: 400, y: 250 };
+  if (c.bathing) return { x: BATH_POS.x, y: BATH_POS.y - 14 };
+  if (c.lying) return { x: c.x, y: c.y };
+  const sc = c.kid ? 0.84 : 1.0;
+  return { x: c.x, y: c.y - 22 * sc };
+}
+
+function startCameraFly(fromPt, fromFloor, toChar) {
+  if (!toChar) return;
+  const destPt = getCharCameraTarget(toChar);
+  const dist = Math.hypot(destPt.x - fromPt.x, destPt.y - fromPt.y);
+  const sameFloor = fromFloor === toChar.f;
+  const duration = sameFloor
+    ? clamp(0.42 + dist / 1150, 0.45, 0.92)
+    : 0.78;
+  cam.fly = {
+    fromX: fromPt.x,
+    fromY: fromPt.y,
+    fromFloor,
+    toId: toChar.id,
+    elapsed: 0,
+    duration,
+    switchedFloor: sameFloor,
+    baseZoom: cam.zoom
+  };
+}
+
+function snapCameraToSelected(resetZoom = false) {
+  const c = C[sel];
+  if (!c) return;
+  cam.fly = null;
+  if (view !== c.f) showFloor(c.f);
+  const pt = getCharCameraTarget(c);
+  cam.x = cam.tx = pt.x;
+  cam.y = cam.ty = pt.y;
+  if (resetZoom) cam.zoom = DEFAULT_FOLLOW_ZOOM;
+}
 
 function formatClockLabel(minsValue) {
   const totalMins = Math.floor(((Number.isFinite(minsValue) ? minsValue : 540) % 1440 + 1440) % 1440);
@@ -775,8 +963,9 @@ function formatClockLabel(minsValue) {
 }
 
 function readSavedData() {
+  if (!localStorageAvailable) return null;
   try {
-    const raw = localStorage.getItem(SAVE_KEY);
+    const raw = window.localStorage.getItem(SAVE_KEY);
     if (!raw) return null;
     const s = JSON.parse(raw);
     if (!s || typeof s !== 'object') return null;
@@ -793,6 +982,7 @@ function buildSavePayload() {
     qi,
     qn,
     jobOrder,
+    dayCount,
     gameMinutes,
     fastClock,
     musicMuted,
@@ -808,6 +998,7 @@ function buildSavePayload() {
       x: c.x,
       y: c.y,
       yaw: c.yaw,
+      outfitIndex: c.outfitIndex || 0,
       nd: [c.nd[0], c.nd[1]],
       cr: c.cr ? { e: c.cr.e, fl: c.cr.fl } : null,
       lyingFurIdx: c.lying ? FUR.indexOf(c.lying) : -1,
@@ -856,6 +1047,7 @@ function applySavedData(s) {
   qi = Number.isInteger(s.qi) ? Math.max(0, s.qi) % jobOrder.length : 0;
   qn = Number.isInteger(s.qn) ? Math.max(0, s.qn) : 0;
 
+  dayCount = Number.isFinite(s.dayCount) ? Math.max(1, Math.floor(s.dayCount)) : 1;
   if (Number.isFinite(s.gameMinutes)) {
     gameMinutes = ((s.gameMinutes % 1440) + 1440) % 1440;
   }
@@ -887,6 +1079,7 @@ function applySavedData(s) {
       c.x = c.tx = Number.isFinite(sc.x) ? sc.x : c.x;
       c.y = c.ty = Number.isFinite(sc.y) ? sc.y : c.y;
       c.yaw = Number.isFinite(sc.yaw) ? sc.yaw : 0;
+      applyOutfit(c, Number.isInteger(sc.outfitIndex) ? sc.outfitIndex : 0);
       c.nd = Array.isArray(sc.nd) && sc.nd.length === 2
         ? [clamp(sc.nd[0]), clamp(sc.nd[1])]
         : [74, 74];
@@ -982,26 +1175,34 @@ function applySavedData(s) {
   wasKidsBedtimeWindow = Boolean(s.wasKidsBedtimeWindow);
 
   sel = (s.sel && C[s.sel]) ? s.sel : 'mummy';
-  view = ['garden', 'down', 'up'].includes(s.view) ? s.view : C[sel].f;
+  view = C[sel].f;
 
-  if (s.cam && typeof s.cam === 'object') {
-    if (Number.isFinite(s.cam.x)) cam.x = s.cam.x;
-    if (Number.isFinite(s.cam.y)) cam.y = s.cam.y;
-    if (Number.isFinite(s.cam.tx)) cam.tx = s.cam.tx;
-    if (Number.isFinite(s.cam.ty)) cam.ty = s.cam.ty;
-    if (Number.isFinite(s.cam.zoom)) cam.zoom = clamp(s.cam.zoom, 0.75, 2.2);
+  if (s.cam && typeof s.cam === 'object' && Number.isFinite(s.cam.zoom)) {
+    cam.zoom = clamp(s.cam.zoom, MIN_FOLLOW_ZOOM, MAX_FOLLOW_ZOOM);
+  } else {
+    cam.zoom = DEFAULT_FOLLOW_ZOOM;
   }
 
   updateDigitalClock();
   showFloor(view);
+  snapCameraToSelected(false);
   ui();
 }
 
 const save = () => {
-  try {
-    localStorage.setItem(SAVE_KEY, JSON.stringify(buildSavePayload()));
+  if (!localStorageAvailable) {
     refreshStartMenuSaveUI();
-  } catch (e) {}
+    return false;
+  }
+  try {
+    window.localStorage.setItem(SAVE_KEY, JSON.stringify(buildSavePayload()));
+    refreshStartMenuSaveUI();
+    return true;
+  } catch (e) {
+    localStorageAvailable = false;
+    refreshStartMenuSaveUI();
+    return false;
+  }
 };
 
 function setMenuFeedback(msg) {
@@ -1233,6 +1434,7 @@ function dropHeldItem() {
   });
   popSound();
   bub(c, 'Dropped');
+  save();
 }
 
 function stopWandering(c, holdForInteraction = false) {
@@ -1356,13 +1558,11 @@ function resetWorldEntities() {
   steamPuffs.splice(0);
   tvGlowTimer = 0;
   kitchenSteamTimer = 0;
+  dayCount = 1;
   gameMinutes = 9 * 60;
   fastClock = false;
   $('#timeSpeedBtn').textContent = '1x';
   $('#timeSpeedBtn').classList.remove('fast');
-  cam.x = cam.tx = 400;
-  cam.y = cam.ty = 250;
-  cam.zoom = 1;
 
   INITIAL_CHAR_STATES.forEach(st => {
     const c = C[st.id];
@@ -1385,6 +1585,7 @@ function resetWorldEntities() {
     c.resumeTimer = 0;
     c.autoBedtimeActive = false;
     c.manualWake = false;
+    applyOutfit(c, 0);
   });
   PETS.forEach(p => {
     p.f = 'down';
@@ -1408,6 +1609,7 @@ function resetWorldEntities() {
   });
   sel = 'mummy';
   showFloor('down');
+  snapCameraToSelected(true);
   ui();
 }
 
@@ -1447,18 +1649,24 @@ function loadSavedGame() {
 }
 
 function refreshStartMenuSaveUI() {
-  const s = readSavedData();
   const loadBtn = $('#loadGameBtn');
   const statusEl = $('#saveStatus');
+  if (!localStorageAvailable) {
+    loadBtn.disabled = true;
+    statusEl.textContent = 'Browser storage unavailable in this session';
+    return;
+  }
+  const s = readSavedData();
   if (s) {
     const savedStars = Number.isFinite(s.stars) ? Math.max(0, s.stars) : 0;
     const savedUnlocked = Array.isArray(s.u) ? s.u.length : unlocked.length;
+    const savedDay = Number.isFinite(s.dayCount) ? Math.max(1, Math.floor(s.dayCount)) : 1;
     const savedTime = formatClockLabel(s.gameMinutes);
     loadBtn.disabled = false;
-    statusEl.textContent = `Saved at ${savedTime} · ⭐ ${savedStars} stars · ${savedUnlocked}/${BAG.length} bag items`;
+    statusEl.textContent = `Saved locally · Day ${savedDay} at ${savedTime} · ⭐ ${savedStars} stars · ${savedUnlocked}/${BAG.length} bag items`;
   } else {
     loadBtn.disabled = true;
-    statusEl.textContent = 'No saved game found yet';
+    statusEl.textContent = 'No saved game found yet (auto-saves locally)';
   }
 }
 
@@ -1553,7 +1761,7 @@ function ui() {
   hud();
 }
 
-/* Timers */
+/* Timers & Auto-Save */
 setInterval(() => {
   if (document.hidden || isGamePaused()) return;
   PETS.forEach(p => triggerPetWanderStep(p, false));
@@ -1579,11 +1787,32 @@ setInterval(() => {
   ui();
 }, 3200);
 
+setInterval(() => {
+  if (document.hidden || !$('#startMenu').classList.contains('hidden')) return;
+  save();
+}, 20000);
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && !$('#startMenu').classList.contains('hidden')) {
+    save();
+  }
+});
+window.addEventListener('pagehide', () => {
+  if (!$('#startMenu').classList.contains('hidden')) {
+    save();
+  }
+});
+window.addEventListener('beforeunload', () => {
+  if (!$('#startMenu').classList.contains('hidden')) {
+    save();
+  }
+});
+
 /* Grid A* Pathfinding */
 const NAV = {
-  garden: [[0, 0, 800, 500], [200, -10, 170, 120], [430, -10, 170, 120]],
+  garden: [[0, 0, 800, 500], [200, -10, 170, 120], [430, -10, 170, 120], [485, 270, 78, 42]],
   down: [[0, 0, 800, 500], [0, 0, 540, 48], [0, 0, 48, 250], [540, 0, 48, 90], [540, 170, 8, 80], [0, 247, 250, 8], [247, 247, 8, 150], [247, 470, 8, 30], [540, 247, 260, 8], [538, 250, 4, 140], [538, 480, 4, 20], [0, 498, 350, 6], [450, 498, 356, 6], [240, 250, 225, 130], [16, 430, 155, 60], [580, 0, 185, 100], [620, 110, 115, 60], [130, 100, 200, 80]],
-  up: [[0, 0, 800, 500], [0, 0, 300, 48], [0, 247, 300, 8], [498, 0, 8, 200], [498, 270, 8, 230], [300, 0, 6, 90], [300, 160, 6, 170], [300, 400, 6, 100], [20, 45, 115, 165], [20, 305, 115, 165], [610, 15, 115, 165], [610, 175, 115, 165], [610, 335, 115, 165]]
+  up: [[0, 0, 800, 500], [0, 0, 300, 48], [0, 247, 300, 8], [498, 0, 8, 200], [498, 270, 8, 230], [300, 0, 6, 90], [300, 160, 6, 170], [300, 400, 6, 100], [20, 45, 115, 165], [20, 305, 115, 165], [610, 15, 115, 165], [610, 175, 115, 165], [610, 335, 115, 165], [504, 66, 22, 72], [504, 346, 22, 72]]
 };
 const cell = 20;
 function blocked(f, x, y) {
@@ -1655,7 +1884,7 @@ function walk(o, x, y, cb, isWander = false) {
   o.cb = cb; o.moving = true; o._isWanderMove = isWander;
 }
 
-/* Floor Switching & Camera */
+/* Floor Switching & Locked Follow Camera */
 let viewW = 800, viewH = 500;
 function updateCanvasSize() {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1670,7 +1899,7 @@ function updateCanvasSize() {
     cv.height = targetH;
   }
   const padY = rw < 900 ? 150 : 110;
-  cam.baseScale = Math.min(rw / (WORLD_W + 32), Math.max(0.35, (rh - padY) / WORLD_H));
+  cam.baseScale = Math.min(rw / (WORLD_W + 32), Math.max(0.45, (rh - padY) / WORLD_H));
 }
 if (typeof ResizeObserver !== 'undefined') {
   new ResizeObserver(updateCanvasSize).observe(wrapEl);
@@ -1679,19 +1908,21 @@ window.addEventListener('resize', updateCanvasSize);
 window.addEventListener('orientationchange', () => setTimeout(updateCanvasSize, 80));
 
 function focusCam(c) {
-  cam.tx = clamp(c.x, 260, 540);
-  cam.ty = clamp(c.y, 170, 330);
+  const pt = getCharCameraTarget(c);
+  cam.x = cam.tx = pt.x;
+  cam.y = cam.ty = pt.y;
 }
 function showFloor(f) {
   view = f;
   document.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c.dataset.id === sel));
   document.querySelectorAll('.tabs button[data-f]').forEach(b => b.classList.toggle('on', b.dataset.f === f));
   syncDropBtn();
-  if (C[sel].f === f) focusCam(C[sel]);
-  else { cam.tx = 400; cam.ty = 250; }
 }
 function select(id) {
   const prev = C[sel];
+  const fromPt = { x: cam.x, y: cam.y };
+  const fromFloor = view;
+
   if (prev && prev.id !== id) {
     prev.heldPaused = false;
     prev.resumeTimer = 0;
@@ -1713,12 +1944,19 @@ function select(id) {
     stopWandering(next);
   }
   syncDropBtn();
-  showFloor(next.f);
+  document.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c.dataset.id === sel));
+  if (prev && prev.id !== next.id) {
+    startCameraFly(fromPt, fromFloor, next);
+  } else {
+    showFloor(next.f);
+    snapCameraToSelected(false);
+  }
 }
 function changeFloor(c, to, x, y, upJob = false, silent = false) {
   c.f = to; c.x = c.tx = x; c.y = c.ty = y; c.path = null; c.moving = false;
   if (silent) return;
   showFloor(to);
+  if (c.id === sel) snapCameraToSelected(false);
   if (to === 'garden') ev('ga');
   if (to === 'up' || upJob) ev('up');
 }
@@ -1759,7 +1997,7 @@ function wake(o) {
 
 /* Spawning & Bag */
 const BLOCK = {
-  garden: [[330, 100, 150, 100]],
+  garden: [[330, 100, 150, 100], [475, 260, 100, 75]],
   down: [[240, 250, 225, 130], [320, 425, 170, 75], [560, 270, 240, 230]],
   up: [[300, 390, 200, 110]]
 };
@@ -1771,6 +2009,7 @@ function spawn(e, fl) {
   const p = cand.find(ok) || cand[0];
   items.push({ id: ++iid, f: view, x: p[0], y: p[1], e, fl, bounce: 1 });
   popSound();
+  save();
 }
 
 let resetConfirm = false;
@@ -1801,17 +2040,41 @@ $('#grid').addEventListener('click', e => {
   spawn(it[0], it[2]);
   $('#bag').classList.remove('open');
 });
-$('#tidy').onclick = () => { items.splice(0); $('#bag').classList.remove('open'); };
+$('#tidy').onclick = () => { items.splice(0); save(); $('#bag').classList.remove('open'); };
 $('#resetBtn').onclick = () => {
   if (!resetConfirm) { resetConfirm = true; $('#resetBtn').textContent = 'Tap to Confirm'; return; }
-  try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
+  if (localStorageAvailable) {
+    try { window.localStorage.removeItem(SAVE_KEY); } catch (e) {}
+  }
   stars = 0; unlocked = BAG.filter(b => !b[3]).map(b => b[0]); qi = 0; qn = 0;
+  dayCount = 1; gameMinutes = 9 * 60; updateDigitalClock();
   shuffleJobs(); save(); refreshStartMenuSaveUI(); renderBag(); ui();
 };
 $('#bar').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) select(b.dataset.id); });
 document.querySelector('.tabs').addEventListener('click', e => {
   const b = e.target.closest('button');
-  if (b && b.dataset.f) showFloor(b.dataset.f);
+  if (b && b.dataset.f) {
+    const c = C[sel];
+    if (c && c.f !== b.dataset.f) {
+      const pt = PORTALS.find(p => p.f === c.f && p.to === b.dataset.f);
+      if (pt) {
+        stopWandering(c);
+        walk(c, pt.walkX, pt.walkY, () => changeFloor(c, pt.to, pt.tx, pt.ty, pt.upJob));
+        return;
+      }
+      const midPt = PORTALS.find(p => p.f === c.f && p.to === 'down');
+      const finalPt = PORTALS.find(p => p.f === 'down' && p.to === b.dataset.f);
+      if (midPt && finalPt) {
+        stopWandering(c);
+        walk(c, midPt.walkX, midPt.walkY, () => {
+          changeFloor(c, 'down', midPt.tx, midPt.ty, midPt.upJob);
+          walk(c, finalPt.walkX, finalPt.walkY, () => changeFloor(c, finalPt.to, finalPt.tx, finalPt.ty, finalPt.upJob));
+        });
+        return;
+      }
+    }
+    showFloor(b.dataset.f);
+  }
 });
 
 function bindActionButton(el, handler) {
@@ -1833,29 +2096,28 @@ function bindActionButton(el, handler) {
 /* Start Menu, Top Menu & How to Play Buttons */
 bindActionButton($('#homeBtn'), () => {
   initA();
-  save();
+  const savedOk = save();
   refreshStartMenuSaveUI();
-  setMenuFeedback('');
+  setMenuFeedback(savedOk ? 'Progress saved locally.' : '');
   $('#exitNotice').classList.remove('show');
   $('#startMenu').classList.remove('hidden');
 });
 bindActionButton($('#focusBtn'), () => {
   initA();
-  const c = C[sel];
-  showFloor(c.f);
-  focusCam(c);
-  cam.zoom = 1.25;
+  snapCameraToSelected(true);
 });
 bindActionButton($('#musicBtn'), () => {
   initA();
   musicMuted = !musicMuted;
   $('#musicBtn').classList.toggle('muted', musicMuted);
+  save();
 });
 bindActionButton($('#timeSpeedBtn'), () => {
   initA();
   fastClock = !fastClock;
   $('#timeSpeedBtn').textContent = fastClock ? '12x' : '1x';
   $('#timeSpeedBtn').classList.toggle('fast', fastClock);
+  save();
 });
 
 bindActionButton($('#newGameBtn'), () => {
@@ -1876,10 +2138,10 @@ $('#howToPlayModal').addEventListener('click', e => {
   if (e.target === $('#howToPlayModal')) $('#howToPlayModal').classList.remove('open');
 });
 bindActionButton($('#exitGameBtn'), () => {
-  save();
+  const savedOk = save();
   try { window.close(); } catch (e) {}
   $('#exitNotice').classList.add('show');
-  setMenuFeedback('Session paused.');
+  setMenuFeedback(savedOk ? 'Saved locally. Session paused.' : 'Session paused.');
 });
 bindActionButton($('#reopenMenuBtn'), () => {
   $('#exitNotice').classList.remove('show');
@@ -1928,9 +2190,9 @@ addEventListener('keydown', e => {
   }
 });
 
-/* Input, Double-Tap Recenter & Pan/Zoom */
+/* Input & Locked Camera Zoom */
 const ptr = new Map();
-let moved = 0, pd = 0, hoverTarget = null, lastTapTime = 0;
+let moved = 0, pd = 0, hoverTarget = null;
 cv.addEventListener('contextmenu', e => e.preventDefault());
 
 function screenToWorld(sx, sy) {
@@ -2003,32 +2265,30 @@ cv.addEventListener('pointermove', e => {
     if (e.pointerType === 'mouse') {
       const w = screenToWorld(e.clientX, e.clientY);
       hoverTarget = hitTest(w.x, w.y);
-      cv.style.cursor = hoverTarget ? 'pointer' : 'grab';
+      cv.style.cursor = hoverTarget ? 'pointer' : 'default';
     }
     return;
   }
   const p = ptr.get(e.pointerId), dx = e.clientX - p[0], dy = e.clientY - p[1];
   ptr.set(e.pointerId, [e.clientX, e.clientY]);
   moved += Math.abs(dx) + Math.abs(dy);
-  if (ptr.size === 1) {
-    const s = cam.baseScale * cam.zoom;
-    cam.tx = clamp(cam.tx - dx / s, 150, 650);
-    cam.ty = clamp(cam.ty - dy / s, 100, 400);
-  } else if (ptr.size === 2) {
+  if (ptr.size === 2) {
     const d = pdist();
-    cam.zoom = clamp(cam.zoom * d / pd, 0.75, 2.2);
+    cam.zoom = clamp(cam.zoom * d / pd, MIN_FOLLOW_ZOOM, MAX_FOLLOW_ZOOM);
+    if (cam.fly) cam.fly.baseZoom = cam.zoom;
     pd = d;
   }
 });
 cv.addEventListener('pointerup', e => {
-  const wasSingleTap = !isGamePaused() && ptr.size === 1 && ptr.has(e.pointerId) && moved < 10;
+  const wasSingleTap = !isGamePaused() && ptr.size === 1 && ptr.has(e.pointerId) && moved < 14;
   ptr.delete(e.pointerId);
   if (wasSingleTap) tap(e);
 });
 cv.addEventListener('pointercancel', e => ptr.delete(e.pointerId));
 cv.addEventListener('wheel', e => {
   if (isGamePaused()) return;
-  cam.zoom = clamp(cam.zoom * (1 - e.deltaY * 0.001), 0.75, 2.2);
+  cam.zoom = clamp(cam.zoom * (1 - e.deltaY * 0.001), MIN_FOLLOW_ZOOM, MAX_FOLLOW_ZOOM);
+  if (cam.fly) cam.fly.baseZoom = cam.zoom;
 }, { passive: true });
 
 function tap(e) {
@@ -2176,10 +2436,35 @@ function tap(e) {
       }
       stopWandering(c);
       walk(c, f.sx, f.sy, () => {
+        if (f.drawers) {
+          const picked = randomizeCharacterOutfit(c);
+          c.anim = 1.05;
+          c.joyTimer = 1.25;
+          if (f.fx && f.fx.f) c.nd[1] = clamp(c.nd[1] + f.fx.f);
+          wardrobeChime();
+          addPetHeart(c.x, c.y - 16, '✨');
+          bub(c, picked ? `${picked.label}! ✨` : f.say);
+          [].concat(f.ev).forEach(n => ev(n));
+          save();
+          ui();
+          return;
+        }
         if (f.bath) {
           if (bathCharacter === c) { stopBath(); return; }
           if (bathCharacter) { bub(c, 'Bath is busy!'); return; }
           startBath(c, f); return;
+        }
+        if (f.slide) {
+          if (c.id === 'mummy' || c.id === 'mum') {
+            bub(c, 'Im too big for that!');
+            return;
+          }
+          gainHappiness(c, f.fx.f || 28, f.say);
+          happy(c);
+          c.anim = 1.35;
+          [].concat(f.ev).forEach(n => ev(n));
+          ui();
+          return;
         }
         if (f.bed && f.occ && f.occ !== c) return bub(c, 'Bed taken!');
         if (f.fx.h) c.nd[0] = clamp(c.nd[0] + f.fx.h);
@@ -2236,13 +2521,6 @@ function tap(e) {
   }
 
   if (c.f !== view) return;
-  const nowMs = performance.now();
-  if (nowMs - lastTapTime < 280) {
-    focusCam(c);
-    lastTapTime = 0;
-    return;
-  }
-  lastTapTime = nowMs;
 
   let x = w.x, y = w.y;
   if (view === 'down' && x > 235 && x < 465 && y > 255 && y < 400) x = 492;
@@ -2272,6 +2550,76 @@ function drawTree2D(x, y, s, tm) {
   circle(x - 6 * s + sway * 1.2, y - 68 * s, 12 * s, cols[2]);
 }
 
+function drawSlide2D(slideObj) {
+  const { x, y, w, h } = slideObj;
+  const isHover = hoverTarget && hoverTarget.obj === slideObj;
+  ctx.save();
+  shadowOval(x + w / 2, y + h + 4, w * 0.52, 10, 0.22);
+
+  ctx.strokeStyle = '#4a3554';
+  ctx.lineWidth = 3.5;
+  ctx.beginPath();
+  ctx.moveTo(x + 8, y + h);
+  ctx.lineTo(x + 14, y + 8);
+  ctx.moveTo(x + 26, y + h);
+  ctx.lineTo(x + 30, y + 8);
+  ctx.stroke();
+
+  ctx.strokeStyle = '#ffd166';
+  ctx.lineWidth = 3;
+  for (let sy = y + 18; sy <= y + h - 8; sy += 12) {
+    ctx.beginPath();
+    ctx.moveTo(x + 13, sy);
+    ctx.lineTo(x + 28, sy);
+    ctx.stroke();
+  }
+
+  fillRRect(x + 10, y + 4, 24, 10, 4, '#ff8fa3', '#7a2e43', 2);
+
+  ctx.beginPath();
+  ctx.moveTo(x + 30, y + 8);
+  ctx.quadraticCurveTo(x + 56, y + 12, x + w - 4, y + h - 4);
+  ctx.lineTo(x + w - 16, y + h + 2);
+  ctx.quadraticCurveTo(x + 44, y + 22, x + 24, y + 14);
+  ctx.closePath();
+  ctx.fillStyle = '#ffd166';
+  ctx.fill();
+  ctx.lineWidth = isHover ? 3 : 2.2;
+  ctx.strokeStyle = isHover ? '#ffffff' : '#8c5a14';
+  ctx.stroke();
+
+  ctx.strokeStyle = '#ff6b8b';
+  ctx.lineWidth = 3.5;
+  ctx.beginPath();
+  ctx.moveTo(x + 31, y + 5);
+  ctx.quadraticCurveTo(x + 57, y + 9, x + w - 3, y + h - 7);
+  ctx.stroke();
+
+  ctx.restore();
+}
+
+function drawChestOfDrawers2D(drawerObj) {
+  const { x, y, w, h } = drawerObj;
+  const isHover = hoverTarget && hoverTarget.obj === drawerObj;
+  ctx.save();
+  shadowOval(x + w / 2, y + h + 3, w * 0.48, 6, 0.2);
+  fillRRect(x, y, w, h, 9, '#9e6b4b', isHover ? '#ffd166' : '#593c28', isHover ? 2.5 : 2);
+  if (h > w) {
+    const halfH = (h - 14) / 2;
+    fillRRect(x + 5, y + 5, w - 10, halfH, 5, '#b8825e', '#6e4a32', 1.4);
+    fillRRect(x + 5, y + 9 + halfH, w - 10, halfH, 5, '#b8825e', '#6e4a32', 1.4);
+    circle(x + w / 2, y + 5 + halfH / 2, 2.3, '#ffd166', '#6e4a32', 1);
+    circle(x + w / 2, y + 9 + halfH + halfH / 2, 2.3, '#ffd166', '#6e4a32', 1);
+  } else {
+    const halfW = (w - 14) / 2;
+    fillRRect(x + 5, y + 5, halfW, h - 10, 5, '#b8825e', '#6e4a32', 1.4);
+    fillRRect(x + 9 + halfW, y + 5, halfW, h - 10, 5, '#b8825e', '#6e4a32', 1.4);
+    circle(x + 5 + halfW / 2, y + h / 2, 2.3, '#ffd166', '#6e4a32', 1);
+    circle(x + 9 + halfW + halfW / 2, y + h / 2, 2.3, '#ffd166', '#6e4a32', 1);
+  }
+  ctx.restore();
+}
+
 function drawFlower2D(x, y, col, tm) {
   const bob = Math.sin(tm * 2.5 + x) * 1.5;
   ctx.strokeStyle = '#4e9c46'; ctx.lineWidth = 3;
@@ -2295,7 +2643,7 @@ function drawBed2D(x, y, col, occ) {
 function drawGarden(tm) {
   const night = getNightOverlayAlpha();
   ctx.fillStyle = night > 0.3 ? '#3a6b44' : '#7ec468';
-  ctx.fillRect(-300, -200, 1400, 900);
+  ctx.fillRect(-600, -400, 2000, 1300);
   fillRRect(0, 0, 800, 500, 24, night > 0.3 ? '#477d4e' : '#8ed474', '#5fa34b', 4);
 
   if (night > 0.25) {
@@ -2309,7 +2657,7 @@ function drawGarden(tm) {
   }
 
   ctx.fillStyle = '#77bd60';
-  [[90, 250], [270, 200], [520, 240], [670, 310], [310, 410], [450, 320]].forEach(([gx, gy]) => {
+  [[90, 250], [270, 200], [520, 240], [670, 310], [310, 410], [450, 320], [-80, 140], [880, 260], [240, 560], [580, 550]].forEach(([gx, gy]) => {
     ctx.beginPath(); ctx.arc(gx, gy, 4, 0, Math.PI, true); ctx.arc(gx + 7, gy, 4, 0, Math.PI, true); ctx.fill();
   });
 
@@ -2334,6 +2682,9 @@ function drawGarden(tm) {
     fillRRect(fx, 482, 10, 22, 4, '#cfa074', '#855c3b', 1.5);
   }
 
+  const slideObj = FUR.find(f => f.f === 'garden' && f.slide);
+  if (slideObj) drawSlide2D(slideObj);
+
   [[140, 448, '#ff758f'], [165, 458, '#ffd166'], [182, 442, '#c77dff'],
    [602, 446, '#ff758f'], [625, 458, '#70d6ff'], [648, 440, '#ffd166']].forEach(f => drawFlower2D(f[0], f[1], f[2], tm));
 
@@ -2349,6 +2700,17 @@ function drawGarden(tm) {
   circle(-flap, 0, 5, '#ffd166', '#d99b1e', 1.2);
   circle(flap, 0, 5, '#ffd166', '#d99b1e', 1.2);
   fillRRect(-1.5, -4, 3, 8, 1.5, '#3b2838');
+  ctx.restore();
+}
+
+function drawHouseExteriorFrame(isUpstairs) {
+  const night = getNightOverlayAlpha();
+  ctx.save();
+  fillRRect(-320, -240, 1440, 980, 0, night > 0.3 ? '#2c4a35' : '#65a858');
+  fillRRect(-28, -28, 856, 556, 34, isUpstairs ? '#5b4863' : '#735746', '#33242b', 4);
+  if (!isUpstairs) {
+    fillRRect(365, 496, 70, 240, 14, '#f2e6cf', '#cbb896', 2);
+  }
   ctx.restore();
 }
 
@@ -2406,6 +2768,7 @@ function drawDinnerPlates(tm) {
 }
 
 function drawDownstairs(tm) {
+  drawHouseExteriorFrame(false);
   fillRRect(0, 0, 800, 500, 24, '#f5ebe0', '#bfa893', 4);
 
   fillRRect(4, 4, 534, 244, 18, '#f7efe6');
@@ -2492,6 +2855,7 @@ function drawDownstairs(tm) {
 }
 
 function drawUpstairs(tm) {
+  drawHouseExteriorFrame(true);
   fillRRect(0, 0, 800, 500, 24, '#f2e8df', '#bfa893', 4);
 
   fillRRect(4, 4, 294, 244, 18, '#ebd8e0');
@@ -2524,14 +2888,13 @@ function drawUpstairs(tm) {
   fillRRect(496, 0, 8, 200, 4, wallCol, wallEdge, 2);
   fillRRect(496, 270, 8, 230, 4, wallCol, wallEdge, 2);
 
-  drawBed2D(30, 60, '#b57b99', FUR[13].occ);
-  drawBed2D(30, 320, '#7892bf', FUR[14].occ);
-  drawBed2D(620, 30, '#e07a7a', FUR[15].occ);
-  drawBed2D(620, 190, '#72b889', FUR[16].occ);
-  drawBed2D(620, 350, '#e0b865', FUR[17].occ);
+  drawBed2D(30, 60, '#b57b99', FUR[14].occ);
+  drawBed2D(30, 320, '#7892bf', FUR[15].occ);
+  drawBed2D(620, 30, '#e07a7a', FUR[16].occ);
+  drawBed2D(620, 190, '#72b889', FUR[17].occ);
+  drawBed2D(620, 350, '#e0b865', FUR[18].occ);
 
-  fillRRect(200, 20, 80, 30, 10, '#8f6548', '#593c28', 2);
-  fillRRect(200, 455, 80, 30, 10, '#8f6548', '#593c28', 2);
+  FUR.filter(f => f.f === 'up' && f.drawers).forEach(dObj => drawChestOfDrawers2D(dObj));
 
   FUR.filter(f => f.f === 'up' && f.bed && f.occ).forEach((bedObj, idx) => {
     const floatY = ((tm * 18 + idx * 14) % 26);
@@ -2959,7 +3322,7 @@ function loop(now) {
   const paused = isGamePaused();
 
   if (!document.hidden && !paused) {
-    gameMinutes = (gameMinutes + dt * (fastClock ? 12 : 1)) % 1440;
+    advanceGameMinutes(dt * (fastClock ? 12 : 1));
   }
   syncDinnerPlates();
   syncKidsBedtimeSchedule(false);
@@ -2968,8 +3331,6 @@ function loop(now) {
 
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const rw = viewW, rh = viewH;
-  cam.x += (cam.tx - cam.x) * Math.min(1, dt * 6);
-  cam.y += (cam.ty - cam.y) * Math.min(1, dt * 6);
 
   if (!paused) {
     CH.forEach(c => {
@@ -3029,13 +3390,48 @@ function loop(now) {
     }
   }
 
+  /* Locked follow camera with smooth character-to-character fly transition */
+  const targetChar = C[sel];
+  let renderZoom = cam.zoom;
+  if (targetChar) {
+    if (cam.fly && cam.fly.toId === targetChar.id) {
+      cam.fly.elapsed += dt;
+      const rawT = Math.min(1, cam.fly.elapsed / cam.fly.duration);
+      const easeT = easeInOutCubic(rawT);
+      if (!cam.fly.switchedFloor && rawT >= 0.45) {
+        cam.fly.switchedFloor = true;
+        showFloor(targetChar.f);
+      }
+      const destPt = getCharCameraTarget(targetChar);
+      cam.x = cam.tx = cam.fly.fromX + (destPt.x - cam.fly.fromX) * easeT;
+      cam.y = cam.ty = cam.fly.fromY + (destPt.y - cam.fly.fromY) * easeT;
+      const swoop = Math.sin(rawT * Math.PI) * 0.14;
+      renderZoom = Math.max(0.85, cam.fly.baseZoom - swoop);
+      if (rawT >= 1) {
+        if (view !== targetChar.f) showFloor(targetChar.f);
+        cam.x = cam.tx = destPt.x;
+        cam.y = cam.ty = destPt.y;
+        renderZoom = cam.zoom;
+        cam.fly = null;
+      }
+    } else {
+      cam.fly = null;
+      if (view !== targetChar.f) {
+        showFloor(targetChar.f);
+      }
+      const targetPt = getCharCameraTarget(targetChar);
+      cam.x = cam.tx = targetPt.x;
+      cam.y = cam.ty = targetPt.y;
+    }
+  }
+
   ctx.save();
   ctx.scale(dpr, dpr);
   const night = getNightOverlayAlpha();
   ctx.fillStyle = view === 'garden' ? (night > 0.3 ? '#294c33' : '#6db858') : '#1e192b';
   ctx.fillRect(0, 0, rw, rh);
 
-  const s = cam.baseScale * cam.zoom;
+  const s = cam.baseScale * renderZoom;
   ctx.translate(rw / 2, rh / 2 + 12);
   ctx.scale(s, s);
   ctx.translate(-cam.x, -cam.y);
@@ -3046,7 +3442,7 @@ function loop(now) {
     if (outTint) {
       ctx.save();
       ctx.fillStyle = `rgba(${outTint.r}, ${outTint.g}, ${outTint.b}, ${outTint.a})`;
-      fillRRect(-40, -40, 880, 580, 28);
+      fillRRect(-600, -400, 2000, 1300, 0);
       ctx.restore();
     }
   } else if (view === 'down') {
@@ -3088,6 +3484,7 @@ try {
 updateCanvasSize();
 renderSelfies();
 showFloor(view);
+snapCameraToSelected(false);
 ui();
 refreshStartMenuSaveUI();
 initWandering();
