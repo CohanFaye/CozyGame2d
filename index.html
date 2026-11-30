@@ -35,10 +35,10 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 .chip.on{border-color:#ffd166;background:rgba(255,209,102,.22);transform:translateY(-2px)}
 .av{width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;overflow:hidden;border:2px solid #fff8;box-shadow:0 2px 6px rgba(0,0,0,.3);flex:none}
 .av canvas{width:34px;height:34px;display:block}
-.nb{display:flex;flex-direction:column;gap:4px;min-width:52px}
-.nrow{display:flex;align-items:center;gap:4px;font-size:10px;line-height:1}
+.nb{display:flex;flex-direction:column;gap:3px;min-width:52px}
+.nrow{display:flex;align-items:center;gap:4px;font-size:9.5px;line-height:1}
 .nrow span{width:12px;text-align:center}
-.nrow u{display:block;flex:1;height:6px;border-radius:4px;background:#0007;overflow:hidden;text-decoration:none}
+.nrow u{display:block;flex:1;height:5.5px;border-radius:4px;background:#0007;overflow:hidden;text-decoration:none}
 .nrow u i{display:block;height:100%;width:72%;transition:width .4s;border-radius:4px}
 .nrow u.low{box-shadow:0 0 6px #ff6b6b}
 #hint{position:absolute;left:50%;transform:translateX(-50%);top:calc(68px + env(safe-area-inset-top,0px));font-size:12px;font-weight:600;color:#efe9ff;padding:5px 14px;z-index:4;pointer-events:none;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis;transition:opacity .25s ease}
@@ -57,7 +57,6 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 .row{display:flex;gap:10px;margin-top:12px}.row button{flex:1;font-size:15px;font-weight:800;border:none;border-radius:16px;padding:13px;min-height:46px;cursor:pointer;touch-action:manipulation}
 #close{background:#ffd166;color:#2b1f38}#tidy{background:#382f52;color:#fff}#resetBtn{background:#4a2532;color:#ffb4b4;max-width:136px;font-size:14px}
 
-/* Start Menu & How to Play Overlay */
 #startMenu{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:calc(18px + env(safe-area-inset-top,0px)) 16px calc(18px + env(safe-area-inset-bottom,0px));background:radial-gradient(circle at 50% 22%,rgba(74,52,115,.96),rgba(22,17,34,.98) 72%);overflow-y:auto;-webkit-overflow-scrolling:touch;pointer-events:auto;touch-action:manipulation}
 #startMenu.hidden{display:none;pointer-events:none}
 .menu-card{position:relative;z-index:2001;width:100%;max-width:440px;padding:26px 22px;border-radius:26px;background:#241c34;border:2px solid rgba(255,255,255,.18);box-shadow:0 18px 48px rgba(0,0,0,.55);text-align:center;pointer-events:auto;touch-action:manipulation}
@@ -102,7 +101,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
   #qbar{order:3;flex-basis:100%;height:24px}
   #qtxt{font-size:11px}
   .tabs button{font-size:11px;padding:6px 8px}
-  #hint{top:calc(118px + env(safe-area-inset-top,0px));font-size:11px;padding:4px 12px}
+  #hint{top:calc(120px + env(safe-area-inset-top,0px));font-size:11px;padding:4px 12px}
 }
 
 @media(max-width:540px){
@@ -111,16 +110,16 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
   .tabs{gap:4px}
   .tabs button{padding:6px 6px;font-size:11px}
   #homeBtn,#focusBtn,#musicBtn{padding:6px 7px!important}
-  #hint{top:calc(126px + env(safe-area-inset-top,0px));font-size:10.5px;padding:4px 10px;max-width:92vw}
+  #hint{top:calc(128px + env(safe-area-inset-top,0px));font-size:10.5px;padding:4px 10px;max-width:92vw}
   #actions{right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));gap:6px}
-  #bar{left:8px;right:8px;bottom:calc(54px + env(safe-area-inset-bottom,0px));flex-direction:row;flex-wrap:nowrap;justify-content:space-between;align-items:center;max-width:none;max-height:none;width:auto;gap:4px;padding:4px 5px;border-radius:15px;overflow:hidden;touch-action:none}
-  .chip{flex:1 1 0;min-width:0;justify-content:center;font-size:9.5px;padding:3px 4px;gap:3px;min-height:34px;border-radius:11px}
+  #bar{left:8px;right:8px;bottom:calc(56px + env(safe-area-inset-bottom,0px));flex-direction:row;flex-wrap:nowrap;justify-content:space-between;align-items:center;max-width:none;max-height:none;width:auto;gap:5px;padding:5px 6px;border-radius:15px;overflow:hidden;touch-action:none}
+  .chip{flex:1 1 0;min-width:0;justify-content:center;font-size:9.5px;padding:4px 4px;gap:3.5px;min-height:36px;border-radius:11px}
   .chip.on{transform:translateY(-1px)}
   .av,.av canvas{width:20px;height:20px;border-radius:6px}
   .nb{min-width:22px;gap:2px}
-  .nrow{font-size:8px;gap:2px}
-  .nrow span{width:9px}
-  .nrow u{height:4px}
+  .nrow{font-size:7.5px;gap:1.5px}
+  .nrow span{width:8px}
+  .nrow u{height:3.5px}
   #dropBtn{padding:8px 10px;font-size:11px;min-height:38px;border-radius:14px}
   #bagBtn{padding:8px 14px;font-size:12px;min-height:38px;border-radius:14px}
   .menu-title{font-size:24px}
@@ -188,23 +187,27 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
     <div class="htp-body">
       <div class="htp-item">
         <strong>🚶 Move & Locked Follow Camera</strong>
-        The camera stays zoomed in and locked onto your selected character so you can see them clearly alongside surrounding rooms. Tap or click anywhere to walk, or tap doors and stairs to travel between 🌷 Garden, 🏡 Downstairs, and 🛏️ Upstairs.
+        The camera stays zoomed in and locked onto your selected character so you can see them clearly alongside surrounding rooms. Tap or click anywhere to walk, or tap doors and stairs to travel floor by floor between 🌷 Garden, 🏡 Downstairs, and 🛏️ Upstairs.
       </div>
       <div class="htp-item">
         <strong>💖 Care & Interactions</strong>
-        Tap family members to hug, high-five, share sweet words, or hand over items, tap Buttons & Gracie (cats) or the 6 guinea pigs in the hallway to pet or feed them, and tap beds or the bath to rest and clean up.
+        Tap family members to hug, high-five, share sweet words, or hand over items; tap Buttons & Gracie (cats) or the 6 guinea pigs in the hallway to pet or feed them; and tap beds, the bath, the kitchen/dining table, kids' toys/books, or the bathroom mirror/sink.
       </div>
       <div class="htp-item">
-        <strong>🗄️ Bedroom Chests of Drawers & Outfits</strong>
-        Head upstairs and tap a chest of drawers in the bedrooms or Kids' Room—when your selected character walks over, they randomly change into one of their 5 outfits (dresses, t-shirts, cardigans, and trousers).
+        <strong>🗄️ Chests of Drawers, Sleepwear & Outfits</strong>
+        Tap chests of drawers to switch outfits (5 daytime outfits plus a cosy Sleepwear set). Everyone walks to their own bedroom dresser to change into sleepwear at <b>7:00 PM</b> and back into daytime outfits at <b>6:30 AM</b>!
+      </div>
+      <div class="htp-item">
+        <strong>🌙 Bedtime Schedule</strong>
+        Eleanor, Isaac, and Tilly head to bed from <b>8:00 PM</b> to <b>6:00 AM</b>, and Mummy and Mum go to their own beds from <b>11:00 PM</b> to <b>6:00 AM</b>!
       </div>
       <div class="htp-item">
         <strong>🎒 Cozy Bag & ⭐ Jobs</strong>
         Open 🎒 Bag (or press <b>B</b>) to spawn treats, toys, and instruments, and use 🖐️ Drop item when holding something. Complete the top job bar to earn ⭐ stars and unlock new items!
       </div>
       <div class="htp-item">
-        <strong>🕰️ Day Counter, 12-Hour Clock, Lamps & Curtains</strong>
-        Track the in-game day and 12-hour clock, and toggle <b>1x / 12x</b> speed (or press <b>T</b>). Tap lamps and windows to toggle lights and curtains as day turns to evening and night.
+        <strong>🕰️ Clock, Weather, Lamps & Curtains</strong>
+        Track the day and 12-hour clock, toggle <b>1x / 12x</b> speed (or press <b>T</b>), watch weather & lighting shifts, and tap lamps and windows to toggle lights and curtains.
       </div>
       <div class="htp-item">
         <strong>💻 PC Keyboard Shortcuts</strong>
@@ -241,6 +244,17 @@ const DEFAULT_FOLLOW_ZOOM = 1.18;
 const MIN_FOLLOW_ZOOM = 0.95;
 const MAX_FOLLOW_ZOOM = 1.85;
 
+/* Compact Guinea Pig Cage Bounds in Hallway ('down') */
+const CAGE_BOX = [272, 272, 166, 86];
+const CAGE_CLEAR_ZONE = [258, 258, 194, 114];
+const SAFE_HALLWAY_ANCHORS = [
+  [355, 392],
+  [305, 415],
+  [415, 415],
+  [485, 385],
+  [274, 395]
+];
+
 let localStorageAvailable = true;
 function canUseLocalStorage() {
   try {
@@ -254,43 +268,69 @@ function canUseLocalStorage() {
 }
 localStorageAvailable = canUseLocalStorage();
 
-/* 5 Distinct Outfits Per Character */
+/* 5 Daytime Outfits + Index 5 Sleepwear Per Character, plus Fav/Dislike */
 const CHARACTER_OUTFITS = {
   mummy: [
     { label: 'Classic Tee', top: '#e04856', wwe: 1, card: null, pants: '#3b4d70', dress: 0 },
     { label: 'Rose Dress', top: '#ff758f', wwe: 0, card: null, pants: '#3b4d70', dress: 1 },
     { label: 'Teal & Trousers', top: '#2ec4b6', wwe: 0, card: null, pants: '#2b2d42', dress: 0 },
     { label: 'Amber Cardigan', top: '#fff3b0', wwe: 0, card: '#e09f3e', pants: '#5c4d7d', dress: 0 },
-    { label: 'Lilac Dress', top: '#9b5de5', wwe: 0, card: null, pants: '#3b4d70', dress: 1 }
+    { label: 'Lilac Dress', top: '#9b5de5', wwe: 0, card: null, pants: '#3b4d70', dress: 1 },
+    { label: 'Cosy Sleepwear', top: '#b8c0ff', wwe: 0, card: null, pants: '#9fa8da', dress: 0, sleepwear: true }
   ],
   mum: [
     { label: 'Mint Cardigan', top: '#fff7fb', wwe: 0, card: '#36a89c', pants: '#2c2c38', dress: 0 },
     { label: 'Aqua Dress', top: '#72efdd', wwe: 0, card: null, pants: '#2c2c38', dress: 1 },
     { label: 'Apricot & Trousers', top: '#f4a261', wwe: 0, card: null, pants: '#3d5a80', dress: 0 },
     { label: 'Coral Dress', top: '#f28482', wwe: 0, card: null, pants: '#2c2c38', dress: 1 },
-    { label: 'Sky Tee & Slacks', top: '#a8dadc', wwe: 0, card: null, pants: '#4a4e69', dress: 0 }
+    { label: 'Sky Tee & Slacks', top: '#a8dadc', wwe: 0, card: null, pants: '#4a4e69', dress: 0 },
+    { label: 'Cosy Sleepwear', top: '#caffbf', wwe: 0, card: null, pants: '#9bf6ff', dress: 0, sleepwear: true }
   ],
   eleanor: [
     { label: 'Berry Dress', top: '#f04e98', wwe: 0, card: null, pants: '#32569e', dress: 1 },
     { label: 'Sunny Tee & Jeans', top: '#ffbe0b', wwe: 0, card: null, pants: '#3a86ff', dress: 0 },
     { label: 'Plum Twirl Dress', top: '#8338ec', wwe: 0, card: null, pants: '#32569e', dress: 1 },
     { label: 'Mint Tee & Trousers', top: '#06d6a0', wwe: 0, card: null, pants: '#5e548e', dress: 0 },
-    { label: 'Citrus Dress', top: '#ff7b00', wwe: 0, card: null, pants: '#32569e', dress: 1 }
+    { label: 'Citrus Dress', top: '#ff7b00', wwe: 0, card: null, pants: '#32569e', dress: 1 },
+    { label: 'Starry Sleepwear', top: '#ffc6ff', wwe: 0, card: null, pants: '#bdb2ff', dress: 0, sleepwear: true }
   ],
   isaac: [
     { label: 'Blue Tee & Jeans', top: '#3c95f0', wwe: 0, card: null, pants: '#32569e', dress: 0 },
     { label: 'Crimson Tee & Slacks', top: '#ef476f', wwe: 0, card: null, pants: '#264653', dress: 0 },
     { label: 'Gold Tee & Trousers', top: '#ffd166', wwe: 0, card: null, pants: '#5c4d7d', dress: 0 },
     { label: 'Emerald Tee & Jeans', top: '#06d6a0', wwe: 0, card: null, pants: '#2b2d42', dress: 0 },
-    { label: 'Tangerine & Navy', top: '#ff9f1c', wwe: 0, card: null, pants: '#1d3557', dress: 0 }
+    { label: 'Tangerine & Navy', top: '#ff9f1c', wwe: 0, card: null, pants: '#1d3557', dress: 0 },
+    { label: 'Dino Sleepwear', top: '#a0c4ff', wwe: 0, card: null, pants: '#8ecae6', dress: 0, sleepwear: true }
   ],
   tilly: [
     { label: 'Violet Dress', top: '#945ce8', wwe: 0, card: null, pants: '#32569e', dress: 1 },
     { label: 'Pink Tee & Trousers', top: '#ff5d8f', wwe: 0, card: null, pants: '#3d5a80', dress: 0 },
     { label: 'Breeze Dress', top: '#4cc9f0', wwe: 0, card: null, pants: '#32569e', dress: 1 },
     { label: 'Honey Tee & Slacks', top: '#ffb703', wwe: 0, card: null, pants: '#4a4e69', dress: 0 },
-    { label: 'Meadow Dress', top: '#52b788', wwe: 0, card: null, pants: '#32569e', dress: 1 }
+    { label: 'Meadow Dress', top: '#52b788', wwe: 0, card: null, pants: '#32569e', dress: 1 },
+    { label: 'Moon Sleepwear', top: '#ffd6a5', wwe: 0, card: null, pants: '#fdffb6', dress: 0, sleepwear: true }
   ]
+};
+
+const OUTFIT_PREFS = {
+  mummy: { fav: 1, dislike: 3 },
+  mum: { fav: 2, dislike: 4 },
+  eleanor: { fav: 0, dislike: 2 },
+  isaac: { fav: 2, dislike: 1 },
+  tilly: { fav: 0, dislike: 3 }
+};
+
+/* Dedicated Dresser Fur Indices Per Character:
+   FUR[19] = Mummy's room dresser
+   FUR[20] = Mum's room dresser
+   FUR[21] = Kids' room upper dresser (Eleanor)
+   FUR[22] = Kids' room lower dresser (Isaac & Tilly) */
+const CHAR_DRESSER_FUR_INDEX = {
+  mummy: 19,
+  mum: 20,
+  eleanor: 21,
+  isaac: 22,
+  tilly: 22
 };
 
 /* Rotating Gameplay Hints (every 30 seconds, no controls) */
@@ -298,11 +338,11 @@ const GAME_HINTS = [
   'Guinea pigs in the hallway love carrots, apples, and fresh hay!',
   'Buttons and Gracie purr with joy when you bring them a fish treat.',
   'Dinner plates appear on the kitchen table between 5:00 PM and 6:00 PM for a full meal.',
-  'Earn extra bonus stars by finishing a job while hunger and happiness are both high.',
-  'At 8:00 PM, Eleanor, Isaac, and Tilly head upstairs to their beds for the night.',
-  'Tap chests of drawers in the bedrooms or Kids’ Room to change into 5 different outfits!',
-  'Lamps and window curtains can be toggled on or off to brighten up cosy evening rooms.',
-  'Spend your earned stars in the Cozy Bag to unlock balloons, kites, paints, pizza, and a guitar!'
+  'At 7:00 PM everyone walks to their own bedroom dresser for sleepwear, and at 6:30 AM they change back to daytime outfits!',
+  'Kids head to bed from 8:00 PM to 6:00 AM, and Mummy & Mum go to their own beds from 11:00 PM to 6:00 AM!',
+  'Tap chests of drawers to change outfits—favourite outfits give a mood boost, while disliked ones trigger a re-roll!',
+  'Family members also walk over to chat with each other and pet or feed the cats and guinea pigs.',
+  'Watch the sky and windows for gentle rain and drifting leaves as time passes.'
 ];
 let currentHintIndex = 0;
 
@@ -322,10 +362,17 @@ setInterval(() => {
   updateRotatingHint();
 }, 30000);
 
-/* Day Counter, 12-Hour Digital Clock & Day/Night State (in game minutes; starts at Day 1, 09:00 = 540) */
+/* Day Counter, 12-Hour Digital Clock, Weather & Day/Night State */
 let dayCount = 1;
 let gameMinutes = 9 * 60;
 let fastClock = false;
+const WEATHER_MODES = ['clear', 'rain', 'breeze'];
+let weatherIndex = 0;
+let weatherTimer = 0;
+
+function getWeather() {
+  return WEATHER_MODES[weatherIndex % WEATHER_MODES.length];
+}
 
 function advanceGameMinutes(deltaMinutes) {
   if (!Number.isFinite(deltaMinutes) || deltaMinutes <= 0) return;
@@ -352,6 +399,7 @@ function getNightOverlayAlpha() {
 function getOutdoorTint() {
   const h = getHourFloat();
   const night = getNightOverlayAlpha();
+  const w = getWeather();
   if (h >= 17 && h <= 20.5) {
     const t = 1 - Math.abs(h - 18.75) / 1.75;
     return { r: 255, g: 165, b: 105, a: Math.max(0, t) * 0.24 };
@@ -359,11 +407,15 @@ function getOutdoorTint() {
   if (night > 0.02) {
     return { r: 22, g: 28, b: 68, a: night };
   }
+  if (w === 'rain') {
+    return { r: 95, g: 118, b: 148, a: 0.16 };
+  }
   return null;
 }
 
 function getWindowLightStyle() {
   const h = getHourFloat();
+  const w = getWeather();
   if (h >= 17.2 && h <= 20.2) {
     const t = 1 - Math.abs(h - 18.7) / 1.5;
     return {
@@ -373,6 +425,13 @@ function getWindowLightStyle() {
     };
   }
   if (h >= 6 && h < 17.2) {
+    if (w === 'rain') {
+      return {
+        beam: 'rgba(176, 208, 240, 0.25)',
+        brightnessLift: 0.11,
+        tint: 'rgba(165, 200, 235, 0.09)'
+      };
+    }
     return {
       beam: 'rgba(255, 250, 210, 0.34)',
       brightnessLift: 0.18,
@@ -403,8 +462,10 @@ function updateDigitalClock() {
 
   const hFloat = getHourFloat();
   const badge = $('#phaseBadge');
+  const w = getWeather();
   if (badge) {
-    if (hFloat >= 7 && hFloat < 17.5) badge.textContent = '☀️';
+    if (w === 'rain') badge.textContent = '🌧️';
+    else if (hFloat >= 7 && hFloat < 17.5) badge.textContent = '☀️';
     else if ((hFloat >= 5.5 && hFloat < 7) || (hFloat >= 17.5 && hFloat < 20)) badge.textContent = '🌅';
     else badge.textContent = '🌙';
   }
@@ -446,8 +507,8 @@ const LAMPS = [
   { id: 'l_kids', f: 'up', roomId: 'r_kids', x: 534, y: 48, r: 13, glowR: 155, shadeCol: '#cdb4db', on: true }
 ];
 
-/* Web Audio Cute Sound Effects & Looping Town Tune */
-let actx = null, musicMuted = false, tuneStep = 0, tuneTimer = null;
+/* Web Audio Cute Sound Effects, Looping Town Tune & Weather Ambiance */
+let actx = null, musicMuted = false, tuneStep = 0, tuneTimer = null, weatherAmbTimer = 0;
 const initA = () => {
   try {
     if (!actx) {
@@ -504,6 +565,21 @@ function playTuneNote() {
 function startTuneLoop() {
   if (tuneTimer) return;
   tuneTimer = setInterval(playTuneNote, 310);
+}
+
+function playWeatherAmbiance(dt) {
+  if (!actx || actx.state !== 'running' || musicMuted || document.hidden || isGamePaused()) return;
+  const w = getWeather();
+  if (w === 'clear') return;
+  weatherAmbTimer -= dt;
+  if (weatherAmbTimer > 0) return;
+  if (w === 'rain') {
+    weatherAmbTimer = 0.26 + Math.random() * 0.22;
+    tn(1200 + Math.random() * 600, 780 + Math.random() * 300, 0.05, 0, 'sine', 0.011);
+  } else if (w === 'breeze') {
+    weatherAmbTimer = 1.4 + Math.random() * 0.8;
+    tn(240, 310, 0.55, 0, 'sine', 0.012);
+  }
 }
 
 const giggle = b => { for (let i = 0; i < 4; i++) tn(b * (1 + 0.12 * (i % 2)), b * (1.3 - 0.05 * i), 0.11, i * 0.12, 'triangle', 0.18); };
@@ -594,22 +670,73 @@ const CH = [
 const C = {}, movers = [];
 CH.forEach(c => {
   c.yaw = 0; c.sp = 175; c.anim = 0;
-  c.nd = [74, 74];
+  c.nd = [74, 74, 78]; // [Hunger, Happiness, Energy]
   c.wandering = false;
   c.heldPaused = false;
   c.resumeTimer = 0;
+  c.stuckTimer = 0;
   c.autoBedtimeActive = false;
   c.manualWake = false;
   c.outfitIndex = 0;
+  c.lastDayOutfitIndex = 0;
+  c.inSleepwear = false;
+  c.pendingOutfitTarget = null;
   C[c.id] = c; movers.push(c);
 });
 
-function applyOutfit(c, index) {
+function getDresserForCharacter(c, clickedDrawer = null) {
+  const drawers = [FUR[19], FUR[20], FUR[21], FUR[22]].filter(Boolean);
+  if (!drawers.length) return null;
+  const idx = CHAR_DRESSER_FUR_INDEX[c.id];
+  if (Number.isInteger(idx) && FUR[idx]) {
+    if (clickedDrawer && c.id === sel) {
+      if ((c.id === 'isaac' || c.id === 'tilly') && (clickedDrawer === FUR[21] || clickedDrawer === FUR[22])) {
+        return clickedDrawer;
+      }
+      if (c.id === 'eleanor' && (clickedDrawer === FUR[21] || clickedDrawer === FUR[22])) {
+        return clickedDrawer;
+      }
+      if (c.id === 'mummy' && clickedDrawer === FUR[19]) return clickedDrawer;
+      if (c.id === 'mum' && clickedDrawer === FUR[20]) return clickedDrawer;
+    }
+    return FUR[idx];
+  }
+  return drawers[0];
+}
+
+function resumeAiAfterOutfitChange(c, delay = 0.05) {
+  if (!c || c.id === sel) return;
+  if (!c.manualWake && isAnyBedtimeWindow(c)) {
+    sendCharacterToAssignedBed(c, false);
+    return;
+  }
+  c.autoBedtimeActive = false;
+  c.heldPaused = false;
+  c.wandering = false;
+  c._isWanderMove = false;
+  c.stuckTimer = 0;
+  c.resumeTimer = 0;
+  triggerWanderStep(c, true);
+  if (!c.moving && !c.lying && !c.bathing) {
+    const [fxPt, fyPt] = pickFreeRoamPoint(c.f);
+    c.wandering = true;
+    walk(c, fxPt, fyPt, () => {
+      c.wandering = false;
+      c._isWanderMove = false;
+    }, true);
+  }
+}
+
+function applyOutfit(c, index, evaluatePrefs = false) {
   const list = CHARACTER_OUTFITS[c.id];
-  if (!list || !list.length) return;
+  if (!list || !list.length) return null;
   const safeIdx = ((index % list.length) + list.length) % list.length;
   const outfit = list[safeIdx];
   c.outfitIndex = safeIdx;
+  c.inSleepwear = Boolean(outfit.sleepwear);
+  if (!outfit.sleepwear) {
+    c.lastDayOutfitIndex = safeIdx;
+  }
   c.top = outfit.top;
   c.wwe = outfit.wwe || 0;
   c.card = outfit.card || null;
@@ -617,17 +744,192 @@ function applyOutfit(c, index) {
   c.dress = outfit.dress || 0;
   const scv = document.getElementById('selfie_' + c.id);
   if (scv) drawCharacterSelfie(scv.getContext('2d'), c, scv.width);
+
+  if (evaluatePrefs && !outfit.sleepwear) {
+    const prefs = OUTFIT_PREFS[c.id];
+    if (prefs && safeIdx === prefs.fav) {
+      c.nd[1] = clamp(c.nd[1] + 15);
+      c.joyTimer = 1.4;
+      addPetHeart(c.x, c.y - 18, '♥');
+      bub(c, `Love ${outfit.label}! ♥`);
+      ui();
+      return outfit;
+    }
+    if (prefs && safeIdx === prefs.dislike) {
+      bub(c, 'Not this one! 😒');
+      setTimeout(() => {
+        if (!c.inSleepwear && c.outfitIndex === safeIdx) {
+          const alts = [0, 1, 2, 3, 4].filter(i => i !== safeIdx && i !== prefs.dislike);
+          const pick = alts[Math.floor(Math.random() * alts.length)];
+          applyOutfit(c, pick, true);
+          bub(c, `${CHARACTER_OUTFITS[c.id][pick].label} ✨`);
+          save();
+          resumeAiAfterOutfitChange(c, 0.05);
+        }
+      }, 650);
+      return outfit;
+    }
+  }
   return outfit;
 }
 
 function randomizeCharacterOutfit(c) {
   const list = CHARACTER_OUTFITS[c.id];
-  if (!list || list.length <= 1) return applyOutfit(c, 0);
-  const candidates = list.map((_, idx) => idx).filter(idx => idx !== c.outfitIndex);
-  const pick = candidates[Math.floor(Math.random() * candidates.length)];
-  return applyOutfit(c, pick);
+  if (!list || list.length <= 1) return applyOutfit(c, 0, false);
+  const daytimeIndices = [0, 1, 2, 3, 4].filter(idx => idx !== c.outfitIndex);
+  const pick = daytimeIndices[Math.floor(Math.random() * daytimeIndices.length)];
+  return applyOutfit(c, pick, true);
 }
 
+function cancelNonBedtimeActions(c) {
+  if (!c) return;
+  c.pendingOutfitTarget = null;
+  c.wandering = false;
+  c._isWanderMove = false;
+  c.heldPaused = false;
+  c.resumeTimer = 0;
+  c.stuckTimer = 0;
+  c.moving = false;
+  c.path = null;
+  c.cb = null;
+  if (bathCharacter === c) stopBath();
+}
+
+/* 7:00 PM (19.0h) Sleepwear & 6:30 AM (6.5h) Daywear Routine (Floor-by-Floor via Door/Stairs) */
+let wasSleepwearScheduleActive = false;
+
+function isSleepwearScheduleTime() {
+  const h = getHourFloat();
+  return h >= 19 || h < 6.5;
+}
+
+function finishDresserOutfitChange(c, toSleep) {
+  c.pendingOutfitTarget = null;
+  c.heldPaused = false;
+  c.wandering = false;
+  c._isWanderMove = false;
+  c.stuckTimer = 0;
+  if (toSleep) {
+    if (!c.inSleepwear) {
+      if (c.outfitIndex >= 0 && c.outfitIndex <= 4) {
+        c.lastDayOutfitIndex = c.outfitIndex;
+      }
+      applyOutfit(c, 5, false);
+      c.nd[1] = clamp(c.nd[1] + 10);
+      c.joyTimer = 1.2;
+      c.anim = 0.9;
+      wardrobeChime();
+      addPetHeart(c.x, c.y - 16, '🌙');
+      bub(c, 'Sleepwear time 🌙');
+    }
+  } else if (c.inSleepwear) {
+    const restoreIdx = (Number.isInteger(c.lastDayOutfitIndex) && c.lastDayOutfitIndex >= 0 && c.lastDayOutfitIndex <= 4)
+      ? c.lastDayOutfitIndex
+      : 0;
+    applyOutfit(c, restoreIdx, true);
+    c.anim = 0.9;
+    wardrobeChime();
+    bub(c, 'Morning outfit! ☀️');
+  }
+  ui();
+  if (c.id !== sel) {
+    resumeAiAfterOutfitChange(c, 0.05);
+  }
+}
+
+function routeCharacterToDresserAndChangeOutfit(c, toSleep, clickedDrawer = null) {
+  const drawer = getDresserForCharacter(c, clickedDrawer);
+  if (!drawer) {
+    finishDresserOutfitChange(c, toSleep);
+    return;
+  }
+
+  cancelNonBedtimeActions(c);
+  if (toSleep && !c.manualWake && isAnyBedtimeWindow(c)) {
+    c.autoBedtimeActive = true;
+  }
+  c.pendingOutfitTarget = { toSleep, drawer };
+  if (c.lying) wake(c);
+
+  const onArrivedUpstairs = () => {
+    if (toSleep && c.manualWake) {
+      c.pendingOutfitTarget = null;
+      return;
+    }
+    walk(c, drawer.sx, drawer.sy, () => {
+      finishDresserOutfitChange(c, toSleep);
+    }, true);
+  };
+
+  if (c.f === 'up') {
+    onArrivedUpstairs();
+    return;
+  }
+
+  const downStairs = getNextFloorPortal(c, 'up') || PORTALS.find(pt => pt.f === 'down' && pt.to === 'up');
+  if (c.f === 'down' && downStairs) {
+    walk(c, downStairs.walkX, downStairs.walkY, () => {
+      if (toSleep && c.manualWake) {
+        c.pendingOutfitTarget = null;
+        return;
+      }
+      changeFloor(c, downStairs.to, downStairs.tx, downStairs.ty, downStairs.upJob, true, downStairs);
+      onArrivedUpstairs();
+    }, true);
+    return;
+  }
+
+  const gardenDoor = getNextFloorPortal(c, 'down') || PORTALS.find(pt => pt.f === 'garden' && pt.to === 'down');
+  if (c.f === 'garden' && gardenDoor) {
+    walk(c, gardenDoor.walkX, gardenDoor.walkY, () => {
+      if (toSleep && c.manualWake) {
+        c.pendingOutfitTarget = null;
+        return;
+      }
+      changeFloor(c, gardenDoor.to, gardenDoor.tx, gardenDoor.ty, gardenDoor.upJob, true, gardenDoor);
+      const nextStairs = getNextFloorPortal(c, 'up') || PORTALS.find(pt => pt.f === 'down' && pt.to === 'up');
+      if (nextStairs) {
+        walk(c, nextStairs.walkX, nextStairs.walkY, () => {
+          if (toSleep && c.manualWake) {
+            c.pendingOutfitTarget = null;
+            return;
+          }
+          changeFloor(c, nextStairs.to, nextStairs.tx, nextStairs.ty, nextStairs.upJob, true, nextStairs);
+          onArrivedUpstairs();
+        }, true);
+      }
+    }, true);
+  }
+}
+
+function syncSleepwearRoutine() {
+  const shouldBeSleep = isSleepwearScheduleTime();
+  if (shouldBeSleep && !wasSleepwearScheduleActive) {
+    wasSleepwearScheduleActive = true;
+    CH.forEach(c => {
+      if (!c.manualWake && isAnyBedtimeWindow(c)) {
+        cancelNonBedtimeActions(c);
+        c.autoBedtimeActive = true;
+      }
+      if (c.lying || c.bathing) {
+        finishDresserOutfitChange(c, true);
+        return;
+      }
+      routeCharacterToDresserAndChangeOutfit(c, true, null);
+    });
+  } else if (!shouldBeSleep && wasSleepwearScheduleActive) {
+    wasSleepwearScheduleActive = false;
+    CH.forEach(c => {
+      if (c.lying || c.bathing) {
+        finishDresserOutfitChange(c, false);
+        return;
+      }
+      routeCharacterToDresserAndChangeOutfit(c, false, null);
+    });
+  }
+}
+
+/* Restored Original Character Chibi & Selfie Renderer */
 function drawCharacterSelfie(sctx, c, size = 34) {
   sctx.clearRect(0, 0, size, size);
   const bg = sctx.createLinearGradient(0, 0, size, size);
@@ -744,13 +1046,13 @@ function drawCharacterSelfie(sctx, c, size = 34) {
 }
 
 const PETS = [
-  { id: 'buttons', n: 'Buttons', col: '#2b2a33', ear: '#ff9ebb', eye: '#ffd166', fl: 1, f: 'down', x: 680, y: 170, b: [580, 100, 770, 235] },
-  { id: 'gracie', n: 'Gracie', col: '#9aa3b0', ear: '#ffb3c6', eye: '#8ce99a', fl: 0, f: 'down', x: 300, y: 170, b: [40, 100, 500, 235] }
+  { id: 'buttons', n: 'Buttons', col: '#2b2a33', ear: '#ff9ebb', eye: '#ffd166', fl: 1, f: 'down', x: 680, y: 170, b: [585, 105, 765, 230] },
+  { id: 'gracie', n: 'Gracie', col: '#9aa3b0', ear: '#ffb3c6', eye: '#8ce99a', fl: 0, f: 'down', x: 300, y: 170, b: [55, 105, 495, 230] }
 ];
 const P = {};
 PETS.forEach(p => {
   p.yaw = 0; p.sp = 48; p.anim = 0; p.hu = 60;
-  p.heldPaused = false; p.resumeTimer = 0;
+  p.heldPaused = false; p.resumeTimer = 0; p.stuckTimer = 0;
   P[p.id] = p; movers.push(p);
 });
 
@@ -764,8 +1066,8 @@ const PIGS = [
 ];
 const G = {};
 PIGS.forEach((a, i) => {
-  const bx = 292 + (i % 3) * 63;
-  const by = 312 + Math.floor(i / 3) * 44;
+  const bx = 298 + (i % 3) * 46;
+  const by = 304 + Math.floor(i / 3) * 34;
   G[a[0]] = {
     id: a[0], n: a[1], col: a[2], patch: a[3],
     f: 'down', homeX: bx, homeY: by, x: bx, y: by,
@@ -775,41 +1077,94 @@ PIGS.forEach((a, i) => {
 
 /* Furniture & Interactive Zones */
 const FUR = [
-  { f: 'garden', x: 20, y: 90, w: 60, h: 60, sx: 90, sy: 170, say: 'Lovely old tree!', fx: { f: 15 }, ev: 'tree' },
-  { f: 'garden', x: 690, y: 120, w: 60, h: 60, sx: 650, sy: 190, say: 'Lovely old tree!', fx: { f: 15 }, ev: 'tree' },
-  { f: 'garden', x: 90, y: 370, w: 60, h: 60, sx: 170, sy: 420, say: 'Lovely old tree!', fx: { f: 15 }, ev: 'tree' },
-  { f: 'garden', x: 130, y: 425, w: 60, h: 45, sx: 160, sy: 405, say: 'Smells so sweet!', fx: { f: 25 }, ev: 'flower' },
-  { f: 'garden', x: 590, y: 420, w: 70, h: 45, sx: 620, sy: 400, say: 'Smells so sweet!', fx: { f: 25 }, ev: 'flower' },
-  { f: 'garden', x: 485, y: 270, w: 78, h: 56, sx: 465, sy: 340, say: 'Wheee! Down the slide!', fx: { f: 28 }, ev: 'pl', slide: true },
+  { f: 'garden', x: 20, y: 90, w: 60, h: 60, sx: 90, sy: 170, say: 'Lovely old tree!', fx: { f: 15, e: 8 }, ev: 'tree' },
+  { f: 'garden', x: 690, y: 120, w: 60, h: 60, sx: 650, sy: 190, say: 'Lovely old tree!', fx: { f: 15, e: 8 }, ev: 'tree' },
+  { f: 'garden', x: 90, y: 370, w: 60, h: 60, sx: 170, sy: 420, say: 'Lovely old tree!', fx: { f: 15, e: 8 }, ev: 'tree' },
+  { f: 'garden', x: 130, y: 425, w: 60, h: 45, sx: 160, sy: 405, say: 'Smells so sweet!', fx: { f: 25, e: 5 }, ev: 'flower' },
+  { f: 'garden', x: 590, y: 420, w: 70, h: 45, sx: 620, sy: 400, say: 'Smells so sweet!', fx: { f: 25, e: 5 }, ev: 'flower' },
+  { f: 'garden', x: 485, y: 270, w: 78, h: 56, sx: 465, sy: 340, say: 'Wheee! Down the slide!', fx: { f: 28, e: -6 }, ev: 'pl', slide: true },
 
-  { f: 'down', x: 410, y: 10, w: 50, h: 46, sx: 435, sy: 85, say: 'Yummy snack!', fx: { h: 30 }, ev: ['fridge', 'eat'] },
-  { f: 'down', x: 20, y: 12, w: 380, h: 36, sx: 200, sy: 80, say: 'Cooking up a treat!', fx: { h: 25, f: 10 }, ev: 'eat' },
-  { f: 'down', x: 150, y: 120, w: 160, h: 46, sx: 230, sy: 190, say: 'Having a cosy bite', fx: { h: 20 }, ev: 'eat' },
-  { f: 'down', x: 600, y: 15, w: 160, h: 65, sx: 680, sy: 110, say: 'Watching TV!', fx: { f: 35 }, ev: ['sofa', 'tv'] },
-  { f: 'down', x: 630, y: 120, w: 100, h: 40, sx: 680, sy: 185, say: 'Feet up!', fx: { f: 14 }, ev: 'table' },
-  { f: 'down', x: 16, y: 440, w: 150, h: 48, sx: 90, sy: 405, say: 'Bath time!', fx: { f: 40 }, ev: 'w', bath: true },
+  { f: 'down', x: 410, y: 10, w: 50, h: 46, sx: 435, sy: 85, say: 'Yummy snack!', fx: { h: 30, e: 8 }, ev: ['fridge', 'eat'] },
+  { f: 'down', x: 20, y: 12, w: 380, h: 36, sx: 200, sy: 80, say: 'Dinner is ready! Gather round!', fx: { h: 25, f: 12, e: 8 }, ev: 'eat', gatherMeal: true },
+  { f: 'down', x: 150, y: 120, w: 160, h: 46, sx: 230, sy: 190, say: 'Having a cosy bite', fx: { h: 22, f: 10, e: 6 }, ev: 'eat', gatherMeal: true },
+  { f: 'down', x: 600, y: 15, w: 160, h: 65, sx: 680, sy: 110, say: 'Watching TV!', fx: { f: 35, e: 12 }, ev: ['sofa', 'tv'] },
+  { f: 'down', x: 630, y: 120, w: 100, h: 40, sx: 680, sy: 185, say: 'Feet up!', fx: { f: 14, e: 12 }, ev: 'table' },
+  { f: 'down', x: 16, y: 440, w: 150, h: 48, sx: 90, sy: 405, say: 'Bath time!', fx: { f: 40, e: 18 }, ev: 'w', bath: true },
   { f: 'down', x: 190, y: 450, w: 28, h: 34, sx: 205, sy: 420, say: 'Phew!', fx: { f: 8 }, ev: [] },
-  { f: 'down', x: 186, y: 262, w: 40, h: 20, sx: 206, sy: 305, say: 'Squeaky clean!', fx: { f: 20 }, ev: 'w' },
+  { f: 'down', x: 186, y: 262, w: 40, h: 20, sx: 206, sy: 305, say: 'Checking mirror & washing up ✨', fx: { f: 22, e: 8 }, ev: 'w', mirror: true },
 
-  { f: 'up', x: 30, y: 60, w: 90, h: 140, sx: 150, sy: 120, say: 'Zzz… cosy nap', fx: { f: 22 }, ev: ['bed', 'nap'], bed: true },
-  { f: 'up', x: 30, y: 320, w: 90, h: 140, sx: 150, sy: 380, say: 'Zzz… cosy nap', fx: { f: 22 }, ev: ['bed', 'nap'], bed: true },
-  { f: 'up', x: 620, y: 30, w: 90, h: 140, sx: 570, sy: 100, say: 'Bouncy bed!', fx: { f: 28 }, ev: ['bed', 'nap'], bed: true },
-  { f: 'up', x: 620, y: 190, w: 90, h: 140, sx: 570, sy: 260, say: 'Bouncy bed!', fx: { f: 28 }, ev: ['bed', 'nap'], bed: true },
-  { f: 'up', x: 620, y: 350, w: 90, h: 140, sx: 570, sy: 420, say: 'Bouncy bed!', fx: { f: 28 }, ev: ['bed', 'nap'], bed: true },
+  { f: 'up', x: 30, y: 60, w: 90, h: 140, sx: 150, sy: 120, say: 'Zzz… cosy nap', fx: { f: 22, e: 45 }, ev: ['bed', 'nap'], bed: true },
+  { f: 'up', x: 30, y: 320, w: 90, h: 140, sx: 150, sy: 380, say: 'Zzz… cosy nap', fx: { f: 22, e: 45 }, ev: ['bed', 'nap'], bed: true },
+  { f: 'up', x: 620, y: 30, w: 90, h: 140, sx: 570, sy: 100, say: 'Bouncy bed!', fx: { f: 28, e: 45 }, ev: ['bed', 'nap'], bed: true },
+  { f: 'up', x: 620, y: 190, w: 90, h: 140, sx: 570, sy: 260, say: 'Bouncy bed!', fx: { f: 28, e: 45 }, ev: ['bed', 'nap'], bed: true },
+  { f: 'up', x: 620, y: 350, w: 90, h: 140, sx: 570, sy: 420, say: 'Bouncy bed!', fx: { f: 28, e: 45 }, ev: ['bed', 'nap'], bed: true },
   { f: 'up', x: 200, y: 20, w: 80, h: 30, sx: 240, sy: 85, say: 'New outfit!', fx: { f: 16 }, ev: 'outfit', drawers: true },
   { f: 'up', x: 200, y: 455, w: 80, h: 30, sx: 240, sy: 415, say: 'New outfit!', fx: { f: 16 }, ev: 'outfit', drawers: true },
   { f: 'up', x: 504, y: 66, w: 28, h: 72, sx: 556, sy: 102, say: 'New outfit!', fx: { f: 16 }, ev: 'outfit', drawers: true },
-  { f: 'up', x: 504, y: 346, w: 28, h: 72, sx: 556, sy: 382, say: 'New outfit!', fx: { f: 16 }, ev: 'outfit', drawers: true }
+  { f: 'up', x: 504, y: 346, w: 28, h: 72, sx: 556, sy: 382, say: 'New outfit!', fx: { f: 16 }, ev: 'outfit', drawers: true },
+  { f: 'up', x: 540, y: 430, w: 68, h: 52, sx: 574, sy: 412, say: 'Reading & playing with toys! 📖', fx: { f: 28, e: -5 }, ev: 'pl', kidsToys: true }
 ];
 
-/* Doors & Stair Portals */
+/* Doors & Stair Portals (Strictly Adjacent Floors Only: garden <-> down <-> up) */
 const PORTALS = [
-  { f: 'garden', x: 365, y: 88, w: 70, h: 28, label: '🏡 Go Inside', walkX: 400, walkY: 132, to: 'down', tx: 400, ty: 455 },
-  { f: 'down', x: 350, y: 484, w: 100, h: 18, label: '🌷 Garden', walkX: 400, walkY: 455, to: 'garden', tx: 400, ty: 132 },
-  { f: 'down', x: 536, y: 388, w: 22, h: 90, label: '▲ Upstairs', walkX: 500, walkY: 435, to: 'up', tx: 400, ty: 375, upJob: true },
-  { f: 'down', x: 570, y: 255, w: 200, h: 185, label: '▲ Upstairs', walkX: 670, walkY: 455, to: 'up', tx: 400, ty: 375, upJob: true },
-  { f: 'up', x: 304, y: 400, w: 192, h: 95, label: '▼ Downstairs', walkX: 400, walkY: 375, to: 'down', tx: 670, ty: 455 }
+  { f: 'garden', x: 370, y: 92, w: 60, h: 20, label: '🏡 Front Door', walkX: 400, walkY: 122, to: 'down', tx: 400, ty: 468 },
+  { f: 'down', x: 355, y: 482, w: 90, h: 18, label: '🌷 Front Door', walkX: 400, walkY: 484, to: 'garden', tx: 400, ty: 124 },
+  { f: 'down', x: 570, y: 255, w: 200, h: 185, label: '▲ Upstairs', walkX: 552, walkY: 380, to: 'up', tx: 400, ty: 380, upJob: true },
+  { f: 'up', x: 304, y: 400, w: 192, h: 95, label: '▼ Downstairs', walkX: 400, walkY: 380, to: 'down', tx: 552, ty: 380 }
 ];
+
+const FLOOR_ORDER = ['garden', 'down', 'up'];
+
+function getAdjacentStepFloor(fromFloor, targetFloor) {
+  if (!fromFloor || !targetFloor || fromFloor === targetFloor) return null;
+  const fromIdx = FLOOR_ORDER.indexOf(fromFloor);
+  const toIdx = FLOOR_ORDER.indexOf(targetFloor);
+  if (fromIdx === -1 || toIdx === -1) return null;
+  return FLOOR_ORDER[fromIdx + (toIdx > fromIdx ? 1 : -1)];
+}
+
+function getNextFloorPortal(c, targetFloor) {
+  if (!c) return null;
+  const stepFloor = getAdjacentStepFloor(c.f, targetFloor);
+  if (!stepFloor) return null;
+  return PORTALS.find(pt => pt.f === c.f && pt.to === stepFloor) || null;
+}
+
+function hasTouchedPortal(c, pt) {
+  if (!c || !pt || c.f !== pt.f) return false;
+  const pad = 14;
+  const touchesBox = (
+    c.x >= pt.x - pad &&
+    c.x <= pt.x + pt.w + pad &&
+    c.y >= pt.y - pad &&
+    c.y <= pt.y + pt.h + pad
+  );
+  const nearWalkAnchor = Math.hypot(c.x - pt.walkX, c.y - pt.walkY) <= 18;
+  return touchesBox || nearWalkAnchor;
+}
+
+function travelAlongFloorPath(c, targetFloor, onEachFloor, onComplete, isWander = false) {
+  if (!c) return;
+  if (c.f === targetFloor) {
+    if (onComplete) onComplete();
+    return;
+  }
+  const pt = getNextFloorPortal(c, targetFloor);
+  if (!pt) {
+    if (onComplete) onComplete();
+    return;
+  }
+  walk(c, pt.walkX, pt.walkY, () => {
+    if (!hasTouchedPortal(c, pt)) return;
+    changeFloor(c, pt.to, pt.tx, pt.ty, pt.upJob, true, pt);
+    if (onEachFloor) onEachFloor(pt);
+    if (c.f === targetFloor) {
+      if (onComplete) onComplete();
+    } else {
+      travelAlongFloorPath(c, targetFloor, onEachFloor, onComplete, isWander);
+    }
+  }, isWander);
+}
 
 /* Bag & Jobs */
 const BAG = [
@@ -891,17 +1246,22 @@ let iid = 0, plateIdCounter = 0, sel = 'mummy', view = 'down', bondCycle = 0, se
 const fx = [], ripples = [], petHearts = [], steamPuffs = [];
 let bathCharacter = null, bathFurniture = null, tvGlowTimer = 0, kitchenSteamTimer = 0;
 
-const KIDS_BED_ASSIGNMENTS = [
+const CHAR_BED_ASSIGNMENTS = [
+  { id: 'mummy', furIndex: 14 },
+  { id: 'mum', furIndex: 15 },
   { id: 'eleanor', furIndex: 16 },
   { id: 'isaac', furIndex: 17 },
   { id: 'tilly', furIndex: 18 }
 ];
-const KIDS_BED_APPROACHES = {
+const CHAR_BED_APPROACHES = {
+  14: { x: 150, y: 120 },
+  15: { x: 150, y: 380 },
   16: { x: 570, y: 100 },
   17: { x: 570, y: 260 },
   18: { x: 570, y: 420 }
 };
 let wasKidsBedtimeWindow = false;
+let wasAdultBedtimeWindow = false;
 
 const cam = {
   x: 120,
@@ -988,6 +1348,7 @@ function buildSavePayload() {
     dayCount,
     gameMinutes,
     fastClock,
+    weatherIndex,
     musicMuted,
     view,
     sel,
@@ -995,6 +1356,8 @@ function buildSavePayload() {
     dinnerWindowActive,
     wasDinnerHour,
     wasKidsBedtimeWindow,
+    wasAdultBedtimeWindow,
+    wasSleepwearScheduleActive,
     chars: CH.map(c => ({
       id: c.id,
       f: c.f,
@@ -1002,7 +1365,8 @@ function buildSavePayload() {
       y: c.y,
       yaw: c.yaw,
       outfitIndex: c.outfitIndex || 0,
-      nd: [c.nd[0], c.nd[1]],
+      lastDayOutfitIndex: c.lastDayOutfitIndex || 0,
+      nd: [c.nd[0], c.nd[1], c.nd[2] ?? 78],
       cr: c.cr ? { e: c.cr.e, fl: c.cr.fl } : null,
       lyingFurIdx: c.lying ? FUR.indexOf(c.lying) : -1,
       bathing: Boolean(c.bathing),
@@ -1054,6 +1418,9 @@ function applySavedData(s) {
   if (Number.isFinite(s.gameMinutes)) {
     gameMinutes = ((s.gameMinutes % 1440) + 1440) % 1440;
   }
+  if (Number.isInteger(s.weatherIndex)) {
+    weatherIndex = ((s.weatherIndex % WEATHER_MODES.length) + WEATHER_MODES.length) % WEATHER_MODES.length;
+  }
   fastClock = Boolean(s.fastClock);
   $('#timeSpeedBtn').textContent = fastClock ? '12x' : '1x';
   $('#timeSpeedBtn').classList.toggle('fast', fastClock);
@@ -1082,10 +1449,11 @@ function applySavedData(s) {
       c.x = c.tx = Number.isFinite(sc.x) ? sc.x : c.x;
       c.y = c.ty = Number.isFinite(sc.y) ? sc.y : c.y;
       c.yaw = Number.isFinite(sc.yaw) ? sc.yaw : 0;
-      applyOutfit(c, Number.isInteger(sc.outfitIndex) ? sc.outfitIndex : 0);
-      c.nd = Array.isArray(sc.nd) && sc.nd.length === 2
-        ? [clamp(sc.nd[0]), clamp(sc.nd[1])]
-        : [74, 74];
+      c.lastDayOutfitIndex = Number.isInteger(sc.lastDayOutfitIndex) ? sc.lastDayOutfitIndex : 0;
+      applyOutfit(c, Number.isInteger(sc.outfitIndex) ? sc.outfitIndex : 0, false);
+      c.nd = Array.isArray(sc.nd) && sc.nd.length >= 2
+        ? [clamp(sc.nd[0]), clamp(sc.nd[1]), clamp(Number.isFinite(sc.nd[2]) ? sc.nd[2] : 78)]
+        : [74, 74, 78];
       c.cr = sc.cr && sc.cr.e ? { e: sc.cr.e, fl: sc.cr.fl || '' } : null;
       c.lying = null;
       c.bathing = false;
@@ -1096,8 +1464,12 @@ function applySavedData(s) {
       c._isWanderMove = false;
       c.heldPaused = false;
       c.resumeTimer = 0;
+      c.stuckTimer = 0;
       c.autoBedtimeActive = Boolean(sc.autoBedtimeActive);
       c.manualWake = Boolean(sc.manualWake);
+      c.pendingOutfitTarget = null;
+      const safePt = nearestFree(c.f, c.x, c.y);
+      if (safePt) { c.x = c.tx = safePt[0]; c.y = c.ty = safePt[1]; }
     });
     s.chars.forEach(sc => {
       const c = C[sc.id];
@@ -1132,6 +1504,9 @@ function applySavedData(s) {
       p.cb = null;
       p.heldPaused = false;
       p.resumeTimer = 0;
+      p.stuckTimer = 0;
+      const safePt = nearestFree(p.f, p.x, p.y);
+      if (safePt) { p.x = p.tx = safePt[0]; p.y = p.ty = safePt[1]; }
     });
   }
 
@@ -1176,6 +1551,10 @@ function applySavedData(s) {
   dinnerWindowActive = Boolean(s.dinnerWindowActive);
   wasDinnerHour = Boolean(s.wasDinnerHour);
   wasKidsBedtimeWindow = Boolean(s.wasKidsBedtimeWindow);
+  wasAdultBedtimeWindow = Boolean(s.wasAdultBedtimeWindow);
+  wasSleepwearScheduleActive = typeof s.wasSleepwearScheduleActive === 'boolean'
+    ? s.wasSleepwearScheduleActive
+    : isSleepwearScheduleTime();
 
   sel = (s.sel && C[s.sel]) ? s.sel : 'mummy';
   view = C[sel].f;
@@ -1218,34 +1597,42 @@ function isKidsBedtimeWindow() {
   return h >= 20 || h < 6;
 }
 
-function getAssignedKidsBed(c) {
-  const entry = KIDS_BED_ASSIGNMENTS.find(a => a.id === c.id);
+function isAdultBedtimeWindow() {
+  const h = getHourFloat();
+  return h >= 23 || h < 6;
+}
+
+function isAnyBedtimeWindow(c) {
+  if (!c) return false;
+  return c.kid ? isKidsBedtimeWindow() : isAdultBedtimeWindow();
+}
+
+function getAssignedBed(c) {
+  const entry = CHAR_BED_ASSIGNMENTS.find(a => a.id === c.id);
   return entry ? FUR[entry.furIndex] : null;
 }
 
 function getBedApproachPoint(bedObj) {
   const idx = FUR.indexOf(bedObj);
-  return KIDS_BED_APPROACHES[idx] || { x: bedObj.sx, y: bedObj.sy };
+  return CHAR_BED_APPROACHES[idx] || { x: bedObj.sx, y: bedObj.sy };
 }
 
-function sendKidToAssignedBed(c, forceEvenIfSelected = false) {
-  const bedObj = getAssignedKidsBed(c);
+function sendCharacterToAssignedBed(c, forceEvenIfSelected = false) {
+  if (!c) return;
+  const bedObj = getAssignedBed(c);
   if (!bedObj) return;
   if (c.manualWake) return;
   if (c.id === sel && !forceEvenIfSelected) return;
   if (c.lying === bedObj && bedObj.occ === c) return;
   if (c.lying && c.lying !== bedObj) wake(c);
-  if (bathCharacter === c) stopBath();
   if (bedObj.occ && bedObj.occ !== c) return;
 
+  cancelNonBedtimeActions(c);
   c.autoBedtimeActive = true;
-  c.heldPaused = false;
-  c.resumeTimer = 0;
-  c.wandering = false;
 
   const approach = getBedApproachPoint(bedObj);
   const finishIntoBed = () => {
-    if (!c.autoBedtimeActive || c.manualWake || !isKidsBedtimeWindow()) return;
+    if (!c.autoBedtimeActive || c.manualWake || !isAnyBedtimeWindow(c)) return;
     if (c.id === sel && !forceEvenIfSelected) return;
     if (bedObj.occ && bedObj.occ !== c) return;
     c.f = 'up';
@@ -1262,42 +1649,17 @@ function sendKidToAssignedBed(c, forceEvenIfSelected = false) {
     return;
   }
 
-  const downPortal = PORTALS.find(pt => pt.f === c.f && pt.to === 'up') || PORTALS.find(pt => pt.f === 'down' && pt.to === 'up');
-  if (c.f === 'down' && downPortal) {
-    walk(c, downPortal.walkX, downPortal.walkY, () => {
-      if (!c.autoBedtimeActive || c.manualWake || !isKidsBedtimeWindow()) return;
-      c.f = 'up';
-      c.x = c.tx = downPortal.tx;
-      c.y = c.ty = downPortal.ty;
-      walk(c, approach.x, approach.y, finishIntoBed, false);
-    }, false);
-    return;
-  }
-
-  const gardenDoor = PORTALS.find(pt => pt.f === 'garden' && pt.to === 'down');
-  const stairsFromDown = PORTALS.find(pt => pt.f === 'down' && pt.to === 'up');
-  if (c.f === 'garden' && gardenDoor && stairsFromDown) {
-    walk(c, gardenDoor.walkX, gardenDoor.walkY, () => {
-      if (!c.autoBedtimeActive || c.manualWake || !isKidsBedtimeWindow()) return;
-      c.f = 'down';
-      c.x = c.tx = gardenDoor.tx;
-      c.y = c.ty = gardenDoor.ty;
-      walk(c, stairsFromDown.walkX, stairsFromDown.walkY, () => {
-        if (!c.autoBedtimeActive || c.manualWake || !isKidsBedtimeWindow()) return;
-        c.f = 'up';
-        c.x = c.tx = stairsFromDown.tx;
-        c.y = c.ty = stairsFromDown.ty;
-        walk(c, approach.x, approach.y, finishIntoBed, false);
-      }, false);
-    }, false);
-  }
+  travelAlongFloorPath(c, 'up', null, () => {
+    if (!c.autoBedtimeActive || c.manualWake || !isAnyBedtimeWindow(c)) return;
+    walk(c, approach.x, approach.y, finishIntoBed, false);
+  }, false);
 }
 
-function syncKidsBedtimeSchedule(forceImmediate = false) {
-  const inWindow = isKidsBedtimeWindow();
-  if (!inWindow) {
-    if (wasKidsBedtimeWindow) {
-      KIDS_BED_ASSIGNMENTS.forEach(({ id }) => {
+function syncBedtimeSchedule(forceImmediate = false) {
+  const adultsInWindow = isAdultBedtimeWindow();
+  if (!adultsInWindow) {
+    if (wasAdultBedtimeWindow) {
+      CHAR_BED_ASSIGNMENTS.filter(a => !C[a.id].kid).forEach(({ id }) => {
         const c = C[id];
         c.autoBedtimeActive = false;
         c.manualWake = false;
@@ -1305,26 +1667,64 @@ function syncKidsBedtimeSchedule(forceImmediate = false) {
           wake(c);
           bub(c, 'Good morning!');
         }
-        if (c.id !== sel && !c.moving) {
+        if (c.id !== sel && !c.moving && !c.pendingOutfitTarget) {
+          c.heldPaused = false;
+          c.resumeTimer = 0;
+          triggerWanderStep(c, true);
+        }
+      });
+    }
+    wasAdultBedtimeWindow = false;
+  } else {
+    const justEnteredAdults = !wasAdultBedtimeWindow;
+    wasAdultBedtimeWindow = true;
+    CHAR_BED_ASSIGNMENTS.filter(a => !C[a.id].kid).forEach(({ id }) => {
+      const c = C[id];
+      if (justEnteredAdults) {
+        c.manualWake = false;
+        cancelNonBedtimeActions(c);
+      }
+      if (c.manualWake || c.id === sel) return;
+      if (justEnteredAdults || forceImmediate || (!c.lying && !c.autoBedtimeActive && !c.moving && !c.pendingOutfitTarget)) {
+        sendCharacterToAssignedBed(c, false);
+      }
+    });
+  }
+
+  const kidsInWindow = isKidsBedtimeWindow();
+  if (!kidsInWindow) {
+    if (wasKidsBedtimeWindow) {
+      CHAR_BED_ASSIGNMENTS.filter(a => C[a.id].kid).forEach(({ id }) => {
+        const c = C[id];
+        c.autoBedtimeActive = false;
+        c.manualWake = false;
+        if (c.lying) {
+          wake(c);
+          bub(c, 'Good morning!');
+        }
+        if (c.id !== sel && !c.moving && !c.pendingOutfitTarget) {
+          c.heldPaused = false;
+          c.resumeTimer = 0;
           triggerWanderStep(c, true);
         }
       });
     }
     wasKidsBedtimeWindow = false;
-    return;
+  } else {
+    const justEnteredKids = !wasKidsBedtimeWindow;
+    wasKidsBedtimeWindow = true;
+    CHAR_BED_ASSIGNMENTS.filter(a => C[a.id].kid).forEach(({ id }) => {
+      const c = C[id];
+      if (justEnteredKids) {
+        c.manualWake = false;
+        cancelNonBedtimeActions(c);
+      }
+      if (c.manualWake || c.id === sel) return;
+      if (justEnteredKids || forceImmediate || (!c.lying && !c.autoBedtimeActive && !c.moving && !c.pendingOutfitTarget)) {
+        sendCharacterToAssignedBed(c, false);
+      }
+    });
   }
-
-  const justEntered8PM = !wasKidsBedtimeWindow;
-  wasKidsBedtimeWindow = true;
-
-  KIDS_BED_ASSIGNMENTS.forEach(({ id }) => {
-    const c = C[id];
-    if (c.manualWake) return;
-    if (c.id === sel) return;
-    if (justEntered8PM || forceImmediate || (!c.lying && !c.autoBedtimeActive && !c.moving)) {
-      sendKidToAssignedBed(c, false);
-    }
-  });
 }
 
 const SELF_STRETCH_LINES = [
@@ -1424,8 +1824,9 @@ function dropHeldItem() {
   setCarry(c, null);
   const dx = Math.sin(c.yaw) * 20;
   const dy = Math.cos(c.yaw) * 20 + 8;
-  const dropX = clamp(c.x + dx, 45, 755);
-  const dropY = clamp(c.y + dy, 65, 465);
+  const safeDrop = findSafeWalkPoint(c.f, clamp(c.x + dx, 45, 755), clamp(c.y + dy, 65, 465));
+  const dropX = safeDrop ? safeDrop[0] : clamp(c.x + dx, 45, 755);
+  const dropY = safeDrop ? safeDrop[1] : clamp(c.y + dy, 65, 465);
   items.push({
     id: ++iid,
     f: c.f,
@@ -1443,6 +1844,7 @@ function dropHeldItem() {
 function stopWandering(c, holdForInteraction = false) {
   c.wandering = false;
   c.resumeTimer = 0;
+  c.stuckTimer = 0;
   if (holdForInteraction) {
     c.heldPaused = true;
   }
@@ -1461,6 +1863,7 @@ function releaseHeldPause(c, delay = 0.85) {
 
 function stopPetWandering(p, holdForInteraction = false) {
   p.resumeTimer = 0;
+  p.stuckTimer = 0;
   if (holdForInteraction) {
     p.heldPaused = true;
   }
@@ -1486,23 +1889,164 @@ function triggerPetWanderStep(p, force = false) {
 }
 
 function pickFreeRoamPoint(f) {
-  for (let attempt = 0; attempt < 18; attempt++) {
-    const rx = 35 + Math.random() * 730;
-    const ry = 45 + Math.random() * 425;
-    if (f === 'down' && rx > 235 && rx < 465 && ry > 255 && ry < 400) continue;
-    const free = nearestFree(f, rx, ry);
-    if (free) return free;
+  for (let attempt = 0; attempt < 30; attempt++) {
+    const rx = 45 + Math.random() * 710;
+    const ry = 55 + Math.random() * 415;
+    if (isNearCage(f, rx, ry)) continue;
+    const free = findSafeWalkPoint(f, rx, ry);
+    if (free && !blocked(f, free[0], free[1], 14) && !isNearCage(f, free[0], free[1])) return free;
   }
-  return nearestFree(f, 400, 250) || [400, 250];
+  return findSafeWalkPoint(f, 355, 392) || [355, 392];
+}
+
+function triggerAutonomousAnimalVisit(c) {
+  if (c.f === 'garden' || c.f === 'up') {
+    c.wandering = true;
+    travelAlongFloorPath(c, 'down', null, () => {
+      c.wandering = false;
+      triggerAutonomousAnimalVisit(c);
+    }, true);
+    return true;
+  }
+
+  if (Math.random() < 0.5) {
+    const cat = PETS[Math.floor(Math.random() * PETS.length)];
+    const spot = findSafeWalkPoint('down', cat.x - 32, cat.y + 12) || [cat.x - 28, cat.y + 14];
+    c.wandering = true;
+    walk(c, spot[0], spot[1], () => {
+      c.wandering = false;
+      c.yaw = Math.atan2(cat.x - c.x, cat.y - c.y);
+      cat.yaw = Math.atan2(c.x - cat.x, c.y - cat.y);
+      cat.anim = 1.0;
+      c.nd[1] = clamp(c.nd[1] + 16);
+      c.joyTimer = 1.2;
+      meow(true);
+      bub(c, `Petting ${cat.n} 🐱`);
+      bub(cat, 'Purr! ♥');
+      addPetHeart(cat.x, cat.y - 14, '♥');
+      ui();
+    }, true);
+    return true;
+  }
+
+  const pigKeys = Object.keys(G);
+  const gp = G[pigKeys[Math.floor(Math.random() * pigKeys.length)]];
+  const spot = findSafeWalkPoint('down', 355, 392) || [355, 392];
+  c.wandering = true;
+  walk(c, spot[0], spot[1], () => {
+    c.wandering = false;
+    c.yaw = Math.atan2(gp.x - c.x, gp.y - c.y);
+    gp.anim = 1.0;
+    c.nd[1] = clamp(c.nd[1] + 16);
+    c.joyTimer = 1.2;
+    wheek(true);
+    bub(c, `Visiting ${gp.n} 🐹`);
+    bub(gp, 'Wheek! ♥');
+    addPetHeart(gp.x, gp.y - 12, '♥');
+    ui();
+  }, true);
+  return true;
+}
+
+function triggerAutonomousNeedOrSocial(c) {
+  if (c.id === sel || c.bathing || c.lying || c.moving || c.heldPaused || c.resumeTimer > 0 || c.pendingOutfitTarget) return false;
+  if (c.autoBedtimeActive && !c.manualWake && isAnyBedtimeWindow(c)) return false;
+  if (!c.manualWake && isAnyBedtimeWindow(c)) return false;
+
+  const [hu, ha, en] = c.nd;
+  if (hu >= 50 && ha >= 50) return false;
+
+  if (hu < 50 && c.f === 'down') {
+    const snackSpot = FUR[6];
+    c.wandering = true;
+    walk(c, snackSpot.sx, snackSpot.sy, () => {
+      c.wandering = false;
+      if (!c.manualWake && isAnyBedtimeWindow(c)) {
+        sendCharacterToAssignedBed(c, false);
+        return;
+      }
+      c.nd[0] = clamp(c.nd[0] + 35);
+      bub(c, 'Snack time! 🥕');
+      ui();
+    }, true);
+    return true;
+  }
+  if (en < 28 && c.f === 'up') {
+    const bed = getAssignedBed(c) || FUR[c.kid ? 16 : 14];
+    if (bed && !bed.occ) {
+      const ap = getBedApproachPoint(bed);
+      c.wandering = true;
+      walk(c, ap.x, ap.y, () => {
+        c.wandering = false;
+        if (!bed.occ) lie(c, bed);
+        c.nd[2] = clamp(c.nd[2] + 35);
+        bub(c, 'Resting ⚡');
+        ui();
+      }, true);
+      return true;
+    }
+  }
+  if (ha < 50) {
+    const [fxPt, fyPt] = pickFreeRoamPoint(c.f);
+    c.wandering = true;
+    walk(c, fxPt, fyPt, () => {
+      c.wandering = false;
+      if (!c.manualWake && isAnyBedtimeWindow(c)) {
+        sendCharacterToAssignedBed(c, false);
+        return;
+      }
+      c.nd[1] = clamp(c.nd[1] + 22);
+      c.joyTimer = 1.1;
+      addPetHeart(c.x, c.y - 16, '♪');
+      bub(c, 'Feeling brighter! 😊');
+      ui();
+    }, true);
+    return true;
+  }
+
+  const roll = Math.random();
+  if (roll < 0.42) {
+    return triggerAutonomousAnimalVisit(c);
+  }
+
+  const peers = CH.filter(other => other.id !== c.id && other.f === c.f && !other.lying && !other.bathing);
+  if (peers.length && roll < 0.80) {
+    const peer = peers[Math.floor(Math.random() * peers.length)];
+    const freeSpot = findSafeWalkPoint(c.f, peer.x + (Math.random() < 0.5 ? -36 : 36), peer.y + (Math.random() < 0.5 ? -18 : 22));
+    if (!freeSpot) return false;
+    c.wandering = true;
+    walk(c, freeSpot[0], freeSpot[1], () => {
+      c.wandering = false;
+      if (!c.manualWake && isAnyBedtimeWindow(c)) {
+        sendCharacterToAssignedBed(c, false);
+        return;
+      }
+      c.yaw = Math.atan2(peer.x - c.x, peer.y - c.y);
+      peer.yaw = Math.atan2(c.x - peer.x, c.y - peer.y);
+      c.nd[1] = clamp(c.nd[1] + 8);
+      peer.nd[1] = clamp(peer.nd[1] + 8);
+      const lines = ['Chatting 💬', 'Playing together 🎲', 'Funny joke 😄'];
+      bub(c, lines[Math.floor(Math.random() * lines.length)]);
+      addPetHeart((c.x + peer.x) / 2, Math.min(c.y, peer.y) - 18, '💬');
+      ui();
+    }, true);
+    return true;
+  }
+  return false;
 }
 
 function triggerWanderStep(c, force = false) {
-  if (c.id === sel || c.bathing || c.lying || c.moving || c.heldPaused || c.resumeTimer > 0) return;
-  if (c.autoBedtimeActive && !c.manualWake && isKidsBedtimeWindow()) {
-    sendKidToAssignedBed(c, false);
+  if (c.id === sel || c.bathing || c.lying || c.moving || c.heldPaused || c.resumeTimer > 0 || c.pendingOutfitTarget) return;
+  if (!c.manualWake && isAnyBedtimeWindow(c)) {
+    sendCharacterToAssignedBed(c, false);
+    return;
+  }
+  if (c.autoBedtimeActive && !c.manualWake && isAnyBedtimeWindow(c)) {
+    sendCharacterToAssignedBed(c, false);
     return;
   }
   if (!force && Math.random() >= 0.72) return;
+  if (!force && triggerAutonomousNeedOrSocial(c)) return;
 
   const floorPortals = PORTALS.filter(pt => pt.f === c.f);
   if (floorPortals.length && Math.random() < 0.22) {
@@ -1511,12 +2055,16 @@ function triggerWanderStep(c, force = false) {
     walk(c, pt.walkX, pt.walkY, () => {
       c.wandering = false;
       c._isWanderMove = false;
-      if (c.id === sel || c.heldPaused) return;
-      if (c.autoBedtimeActive && !c.manualWake && isKidsBedtimeWindow()) {
-        sendKidToAssignedBed(c, false);
+      if (c.id === sel || c.heldPaused || c.pendingOutfitTarget || !hasTouchedPortal(c, pt)) return;
+      if (!c.manualWake && isAnyBedtimeWindow(c)) {
+        sendCharacterToAssignedBed(c, false);
         return;
       }
-      changeFloor(c, pt.to, pt.tx, pt.ty, false, true);
+      if (c.autoBedtimeActive && !c.manualWake && isAnyBedtimeWindow(c)) {
+        sendCharacterToAssignedBed(c, false);
+        return;
+      }
+      changeFloor(c, pt.to, pt.tx, pt.ty, pt.upJob, true, pt);
       const [nx, ny] = pickFreeRoamPoint(c.f);
       c.wandering = true;
       walk(c, nx, ny, () => {
@@ -1536,9 +2084,9 @@ function triggerWanderStep(c, force = false) {
 }
 
 function initWandering() {
-  syncKidsBedtimeSchedule(true);
+  syncBedtimeSchedule(true);
   CH.forEach(c => {
-    if (c.id !== sel && !c.lying && !c.autoBedtimeActive) triggerWanderStep(c, true);
+    if (c.id !== sel && !c.lying && !c.autoBedtimeActive && !c.pendingOutfitTarget) triggerWanderStep(c, true);
   });
   PETS.forEach(p => triggerPetWanderStep(p, true));
 }
@@ -1555,6 +2103,10 @@ function resetWorldEntities() {
   dinnerWindowActive = false;
   wasDinnerHour = false;
   wasKidsBedtimeWindow = false;
+  wasAdultBedtimeWindow = false;
+  wasSleepwearScheduleActive = false;
+  weatherIndex = 0;
+  weatherTimer = 0;
   fx.splice(0);
   ripples.splice(0);
   petHearts.splice(0);
@@ -1581,14 +2133,17 @@ function resetWorldEntities() {
     c.cr = null;
     c.anim = 0;
     c.joyTimer = 0;
-    c.nd = [74, 74];
+    c.nd = [74, 74, 78];
     c.wandering = false;
     c._isWanderMove = false;
     c.heldPaused = false;
     c.resumeTimer = 0;
+    c.stuckTimer = 0;
     c.autoBedtimeActive = false;
     c.manualWake = false;
-    applyOutfit(c, 0);
+    c.pendingOutfitTarget = null;
+    c.lastDayOutfitIndex = 0;
+    applyOutfit(c, 0, false);
   });
   PETS.forEach(p => {
     p.f = 'down';
@@ -1602,6 +2157,7 @@ function resetWorldEntities() {
     p.anim = 0;
     p.heldPaused = false;
     p.resumeTimer = 0;
+    p.stuckTimer = 0;
   });
   Object.values(G).forEach(gp => {
     gp.f = 'down';
@@ -1736,11 +2292,12 @@ function hud() {
 }
 
 $('#bar').innerHTML = CH.map(c =>
-  `<button type="button" class="chip" data-id="${c.id}" aria-label="${c.n}: Hunger and Happiness">
+  `<button type="button" class="chip" data-id="${c.id}" aria-label="${c.n}: Hunger, Happiness and Energy">
     <span class="av"><canvas id="selfie_${c.id}" width="34" height="34"></canvas></span>${c.n}
     <span class="nb">
       <span class="nrow" title="Hunger"><span>🍽️</span><u><i style="background:#ff9f43"></i></u></span>
       <span class="nrow" title="Happiness"><span>😊</span><u><i style="background:#ff6b9d"></i></u></span>
+      <span class="nrow" title="Energy"><span>⚡</span><u><i style="background:#70d6ff"></i></u></span>
     </span>
   </button>`
 ).join('');
@@ -1756,6 +2313,7 @@ function ui() {
   CH.forEach(c => {
     const bars = document.querySelectorAll('.chip[data-id="' + c.id + '"] .nrow u');
     c.nd.forEach((v, i) => {
+      if (!bars[i]) return;
       bars[i].firstChild.style.width = v + '%';
       bars[i].classList.toggle('low', v < 25);
     });
@@ -1769,26 +2327,38 @@ setInterval(() => {
   if (document.hidden || isGamePaused()) return;
   PETS.forEach(p => triggerPetWanderStep(p, false));
   CH.forEach(c => {
-    if (c.autoBedtimeActive && !c.manualWake && isKidsBedtimeWindow()) {
-      if (!c.lying && !c.moving && c.id !== sel) sendKidToAssignedBed(c, false);
+    if (c.autoBedtimeActive && !c.manualWake && isAnyBedtimeWindow(c)) {
+      if (!c.lying && !c.moving && !c.pendingOutfitTarget && c.id !== sel) sendCharacterToAssignedBed(c, false);
       return;
     }
     triggerWanderStep(c, false);
   });
   Object.values(G).forEach(gp => {
     if (Math.random() < 0.35) {
-      gp.x = gp.homeX + (Math.random() - 0.5) * 10;
-      gp.y = gp.homeY + (Math.random() - 0.5) * 8;
+      gp.x = gp.homeX + (Math.random() - 0.5) * 8;
+      gp.y = gp.homeY + (Math.random() - 0.5) * 6;
     }
   });
 }, 2600);
 
 setInterval(() => {
   if (document.hidden || isGamePaused()) return;
-  CH.forEach(c => c.nd = c.nd.map((v, i) => clamp(v - [1.3, 1.0][i])));
+  CH.forEach(c => c.nd = c.nd.map((v, i) => clamp(v - [1.3, 1.0, 0.9][i])));
   [...PETS, ...Object.values(G)].forEach(p => p.hu = clamp(p.hu - 1.2));
   ui();
 }, 3200);
+
+setInterval(() => {
+  if (document.hidden || isGamePaused()) return;
+  let changed = false;
+  CH.forEach(c => {
+    if (c.lying && c.nd[2] < 100) {
+      c.nd[2] = clamp(c.nd[2] + 1);
+      changed = true;
+    }
+  });
+  if (changed) ui();
+}, 2000);
 
 setInterval(() => {
   if (document.hidden || !$('#startMenu').classList.contains('hidden')) return;
@@ -1811,46 +2381,158 @@ window.addEventListener('beforeunload', () => {
   }
 });
 
-/* Grid A* Pathfinding */
+/* Grid A* Pathfinding, Clearance & Anti-Stuck Wall Guard */
+function isNearCage(f, x, y) {
+  if (f !== 'down') return false;
+  const [zx, zy, zw, zh] = CAGE_CLEAR_ZONE;
+  return x >= zx && x <= zx + zw && y >= zy && y <= zy + zh;
+}
+
+function nudgeOutOfCageClearance(o) {
+  if (o.f !== 'down' || o.lying || o.bathing) return false;
+  const [zx, zy, zw, zh] = CAGE_CLEAR_ZONE;
+  if (o.x < zx || o.x > zx + zw || o.y < zy || o.y > zy + zh) return false;
+
+  const dLeft = Math.abs(o.x - zx);
+  const dRight = Math.abs((zx + zw) - o.x);
+  const dTop = Math.abs(o.y - zy);
+  const dBottom = Math.abs((zy + zh) - o.y);
+  const minD = Math.min(dLeft, dRight, dTop, dBottom);
+
+  let nx = o.x, ny = o.y;
+  if (minD === dBottom) ny = zy + zh + 6;
+  else if (minD === dTop) ny = zy - 6;
+  else if (minD === dRight) nx = zx + zw + 6;
+  else nx = zx - 6;
+
+  if (!blocked('down', nx, ny, 10)) {
+    o.x = nx;
+    o.y = ny;
+    return true;
+  }
+  const anchor = SAFE_HALLWAY_ANCHORS.find(([ax, ay]) => !blocked('down', ax, ay, 11));
+  if (anchor) {
+    o.x = anchor[0];
+    o.y = anchor[1];
+    return true;
+  }
+  return false;
+}
+
 const NAV = {
   garden: [[0, 0, 800, 500], [200, -10, 170, 120], [430, -10, 170, 120], [485, 270, 78, 42]],
-  down: [[0, 0, 800, 500], [0, 0, 540, 48], [0, 0, 48, 250], [540, 0, 48, 90], [540, 170, 8, 80], [0, 247, 250, 8], [247, 247, 8, 150], [247, 470, 8, 30], [540, 247, 260, 8], [538, 250, 4, 140], [538, 480, 4, 20], [0, 498, 350, 6], [450, 498, 356, 6], [240, 250, 225, 130], [16, 430, 155, 60], [580, 0, 185, 100], [620, 110, 115, 60], [130, 100, 200, 80]],
-  up: [[0, 0, 800, 500], [0, 0, 300, 48], [0, 247, 300, 8], [498, 0, 8, 200], [498, 270, 8, 230], [300, 0, 6, 90], [300, 160, 6, 170], [300, 400, 6, 100], [20, 45, 115, 165], [20, 305, 115, 165], [610, 15, 115, 165], [610, 175, 115, 165], [610, 335, 115, 165], [504, 66, 22, 72], [504, 346, 22, 72]]
+  down: [[0, 0, 800, 500], [0, 0, 540, 48], [0, 0, 48, 250], [540, 0, 48, 90], [540, 170, 8, 80], [0, 247, 250, 8], [247, 247, 8, 150], [247, 470, 8, 30], [540, 247, 260, 8], [538, 250, 4, 140], [538, 480, 4, 20], [0, 498, 355, 6], [445, 498, 361, 6], [272, 272, 166, 86], [16, 430, 155, 60], [580, 0, 185, 100], [620, 110, 115, 60], [130, 100, 200, 80]],
+  up: [[0, 0, 800, 500], [0, 0, 300, 48], [0, 247, 300, 8], [498, 0, 8, 200], [498, 270, 8, 230], [300, 0, 6, 90], [300, 160, 6, 170], [300, 400, 6, 100], [20, 45, 115, 165], [20, 305, 115, 165], [610, 15, 115, 165], [610, 175, 115, 165], [610, 335, 115, 165], [504, 66, 22, 72], [504, 346, 22, 72], [540, 430, 68, 52]]
 };
 const cell = 20;
-function blocked(f, x, y) {
-  if (x < 18 || x > 782 || y < 18 || y > 482) return true;
-  return (NAV[f] || []).slice(1).some(r => x >= r[0] - 12 && x <= r[0] + r[2] + 12 && y >= r[1] - 12 && y <= r[1] + r[3] + 12);
+function blocked(f, x, y, pad = 12) {
+  if (x < 28 || x > 772 || y < 30 || y > 484) return true;
+  return (NAV[f] || []).slice(1).some(r => x >= r[0] - pad && x <= r[0] + r[2] + pad && y >= r[1] - pad && y <= r[1] + r[3] + pad);
+}
+function hasRoomClearance(f, x, y) {
+  if (blocked(f, x, y, 14)) return false;
+  if (isNearCage(f, x, y)) return false;
+  const checks = [[9, 0], [-9, 0], [0, 9], [0, -9]];
+  return checks.every(([ox, oy]) => !blocked(f, x + ox, y + oy, 10));
+}
+function findSafeWalkPoint(f, x, y) {
+  const cx = clamp(x, 32, 768);
+  const cy = clamp(y, 36, 484);
+  if (hasRoomClearance(f, cx, cy)) return [cx, cy];
+  if (!blocked(f, cx, cy, 10)) return [cx, cy];
+
+  if (f === 'down' && isNearCage('down', cx, cy)) {
+    const sortedAnchors = [...SAFE_HALLWAY_ANCHORS].sort((a, b) => Math.hypot(a[0] - cx, a[1] - cy) - Math.hypot(b[0] - cx, b[1] - cy));
+    for (const [ax, ay] of sortedAnchors) {
+      if (hasRoomClearance('down', ax, ay)) return [ax, ay];
+    }
+  }
+
+  for (let rad = 16; rad <= 180; rad += 16) {
+    let best = null;
+    let bestDist = Infinity;
+    for (let ang = 0; ang < Math.PI * 2; ang += Math.PI / 8) {
+      const px = clamp(cx + Math.cos(ang) * rad, 32, 768);
+      const py = clamp(cy + Math.sin(ang) * rad, 36, 484);
+      if (hasRoomClearance(f, px, py)) {
+        const d = Math.hypot(px - cx, py - cy);
+        if (d < bestDist) {
+          bestDist = d;
+          best = [px, py];
+        }
+      }
+    }
+    if (best) return best;
+  }
+  return nearestFree(f, cx, cy);
+}
+function constrainToFloor(o, prevX, prevY) {
+  if (o.lying || o.bathing) return false;
+  if (!blocked(o.f, o.x, o.y, 10)) return false;
+  if (!blocked(o.f, o.x, prevY, 10)) {
+    o.y = prevY;
+    return true;
+  }
+  if (!blocked(o.f, prevX, o.y, 10)) {
+    o.x = prevX;
+    return true;
+  }
+  o.x = prevX;
+  o.y = prevY;
+  return true;
 }
 function nearestFree(f, x, y) {
   const snap = v => Math.round(v / cell) * cell, base = [snap(x), snap(y)];
-  if (!blocked(f, ...base)) return base;
+  if (hasRoomClearance(f, ...base)) return base;
   for (let r = 1; r <= 12; r++) {
     const opts = [];
     for (let dx = -r; dx <= r; dx++) for (let dy = -r; dy <= r; dy++) {
       if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
       const q = [base[0] + dx * cell, base[1] + dy * cell];
-      if (!blocked(f, ...q)) opts.push(q);
+      if (hasRoomClearance(f, ...q)) opts.push(q);
+    }
+    if (opts.length) return opts.sort((a, b) => Math.hypot(a[0] - x, a[1] - y) - Math.hypot(b[0] - x, b[1] - y))[0];
+  }
+  for (let r = 1; r <= 12; r++) {
+    const opts = [];
+    for (let dx = -r; dx <= r; dx++) for (let dy = -r; dy <= r; dy++) {
+      if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
+      const q = [base[0] + dx * cell, base[1] + dy * cell];
+      if (!blocked(f, ...q, 11)) opts.push(q);
     }
     if (opts.length) return opts.sort((a, b) => Math.hypot(a[0] - x, a[1] - y) - Math.hypot(b[0] - x, b[1] - y))[0];
   }
   return null;
 }
 function route(f, sx, sy, tx, ty) {
-  const a = nearestFree(f, sx, sy), b = nearestFree(f, clamp(tx, 25, 775), clamp(ty, 25, 475));
+  const startSafe = findSafeWalkPoint(f, sx, sy);
+  const goalSafe = findSafeWalkPoint(f, tx, ty);
+  const a = startSafe ? [Math.round(startSafe[0] / cell) * cell, Math.round(startSafe[1] / cell) * cell] : nearestFree(f, sx, sy);
+  const b = goalSafe ? [Math.round(goalSafe[0] / cell) * cell, Math.round(goalSafe[1] / cell) * cell] : nearestFree(f, clamp(tx, 25, 775), clamp(ty, 25, 484));
   if (!a || !b) return [];
+  if (blocked(f, a[0], a[1], 10)) {
+    const nfA = nearestFree(f, a[0], a[1]);
+    if (!nfA) return [];
+    a[0] = nfA[0]; a[1] = nfA[1];
+  }
+  if (blocked(f, b[0], b[1], 10)) {
+    const nfB = nearestFree(f, b[0], b[1]);
+    if (!nfB) return [];
+    b[0] = nfB[0]; b[1] = nfB[1];
+  }
   const key = p => p[0] + ',' + p[1], open = [{ p: a, g: 0, f: Math.hypot(a[0] - b[0], a[1] - b[1]) }], came = new Map(), cost = new Map([[key(a), 0]]);
   const dirs = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
   let found = null, guard = 0;
-  while (open.length && guard++ < 12000) {
+  while (open.length && guard++ < 14000) {
     open.sort((u, v) => u.f - v.f);
     const cur = open.shift(), ck = key(cur.p);
     if (ck === key(b)) { found = cur.p; break; }
     for (const [dx, dy] of dirs) {
       const n = [cur.p[0] + dx * cell, cur.p[1] + dy * cell], nk = key(n);
-      if (blocked(f, ...n)) continue;
-      if (dx && dy && (blocked(f, cur.p[0] + dx * cell, cur.p[1]) || blocked(f, cur.p[0], cur.p[1] + dy * cell))) continue;
-      const ng = cur.g + (dx && dy ? 1.414 : 1);
+      if (blocked(f, ...n, 10)) continue;
+      if (dx && dy && (blocked(f, cur.p[0] + dx * cell, cur.p[1], 10) || blocked(f, cur.p[0], cur.p[1] + dy * cell, 10))) continue;
+      const cagePenalty = isNearCage(f, n[0], n[1]) ? 12 : 0;
+      const ng = cur.g + (dx && dy ? 1.414 : 1) + cagePenalty;
       if (ng >= (cost.get(nk) ?? Infinity)) continue;
       cost.set(nk, ng); came.set(nk, cur.p);
       open.push({ p: n, g: ng, f: ng + Math.hypot(n[0] - b[0], n[1] - b[1]) / cell });
@@ -1862,7 +2544,12 @@ function route(f, sx, sy, tx, ty) {
   path.reverse();
   const clear = (p, q) => {
     const n = Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]) / 5);
-    for (let i = 1; i <= n; i++) { const t = i / n; if (blocked(f, p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t)) return false; }
+    for (let i = 1; i <= n; i++) {
+      const t = i / n;
+      const px = p[0] + (q[0] - p[0]) * t;
+      const py = p[1] + (q[1] - p[1]) * t;
+      if (blocked(f, px, py, 10) || isNearCage(f, px, py)) return false;
+    }
     return true;
   };
   let smooth = [], i = 0;
@@ -1871,17 +2558,31 @@ function route(f, sx, sy, tx, ty) {
     while (j > i + 1 && !clear(path[i], path[j])) j--;
     smooth.push(path[j]); i = j;
   }
+  if (goalSafe && smooth.length && clear(smooth[smooth.length - 1], goalSafe)) {
+    smooth[smooth.length - 1] = [Math.round(goalSafe[0]), Math.round(goalSafe[1])];
+  }
   if (!smooth.length) smooth = [a];
   return smooth;
 }
 function walk(o, x, y, cb, isWander = false) {
   if (o.lying) wake(o);
-  x = clamp(x, 30, 770); y = clamp(y, 40, 480);
-  o.path = route(o.f, o.x, o.y, x, y); o.pathIndex = 0;
+  nudgeOutOfCageClearance(o);
+  const safeGoal = findSafeWalkPoint(o.f, x, y);
+  const gx = safeGoal ? safeGoal[0] : clamp(x, 32, 768);
+  const gy = safeGoal ? safeGoal[1] : clamp(y, 36, 484);
+  o.goalX = gx; o.goalY = gy;
+  o.stuckTimer = 0;
+  o.path = route(o.f, o.x, o.y, gx, gy); o.pathIndex = 0;
   if (!o.path.length) {
-    const nf = nearestFree(o.f, x, y);
+    const nf = nearestFree(o.f, gx, gy);
     if (nf) { o.path = [nf]; o.pathIndex = 0; }
-    else { o.moving = false; o.path = null; o.cb = null; o._isWanderMove = false; return; }
+    else {
+      o.moving = false; o.path = null; o._isWanderMove = false;
+      const fallbackCb = o.cb || cb;
+      o.cb = null;
+      if (fallbackCb) fallbackCb();
+      return;
+    }
   }
   o.tx = o.path[0][0]; o.ty = o.path[0][1];
   o.cb = cb; o.moving = true; o._isWanderMove = isWander;
@@ -1901,7 +2602,7 @@ function updateCanvasSize() {
     cv.width = targetW;
     cv.height = targetH;
   }
-  const padY = rw <= 540 ? 205 : (rw < 900 ? 168 : 110);
+  const padY = rw <= 540 ? 208 : (rw < 900 ? 170 : 110);
   cam.baseScale = Math.min(rw / (WORLD_W + 32), Math.max(0.45, (rh - padY) / WORLD_H));
 }
 if (typeof ResizeObserver !== 'undefined') {
@@ -1910,16 +2611,12 @@ if (typeof ResizeObserver !== 'undefined') {
 window.addEventListener('resize', updateCanvasSize);
 window.addEventListener('orientationchange', () => setTimeout(updateCanvasSize, 80));
 
-function focusCam(c) {
-  const pt = getCharCameraTarget(c);
-  cam.x = cam.tx = pt.x;
-  cam.y = cam.ty = pt.y;
-}
 function showFloor(f) {
   view = f;
   document.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c.dataset.id === sel));
   document.querySelectorAll('.tabs button[data-f]').forEach(b => b.classList.toggle('on', b.dataset.f === f));
   syncDropBtn();
+  save();
 }
 function select(id) {
   const prev = C[sel];
@@ -1929,15 +2626,15 @@ function select(id) {
   if (prev && prev.id !== id) {
     prev.heldPaused = false;
     prev.resumeTimer = 0;
-    if (!prev.manualWake && prev.autoBedtimeActive && isKidsBedtimeWindow()) {
-      sendKidToAssignedBed(prev, false);
+    if (!prev.manualWake && prev.autoBedtimeActive && isAnyBedtimeWindow(prev)) {
+      sendCharacterToAssignedBed(prev, false);
     } else if (!prev.lying) {
       triggerWanderStep(prev, true);
     }
   }
   sel = id;
   const next = C[id];
-  const inBedtime = isKidsBedtimeWindow();
+  const inBedtime = isAnyBedtimeWindow(next);
   const staysInBed = Boolean(next.lying && inBedtime && !next.manualWake);
   if (!staysInBed) {
     next.autoBedtimeActive = false;
@@ -1948,6 +2645,7 @@ function select(id) {
   }
   syncDropBtn();
   document.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c.dataset.id === sel));
+  save();
   if (prev && prev.id !== next.id) {
     startCameraFly(fromPt, fromFloor, next);
   } else {
@@ -1955,13 +2653,17 @@ function select(id) {
     snapCameraToSelected(false);
   }
 }
-function changeFloor(c, to, x, y, upJob = false, silent = false) {
-  c.f = to; c.x = c.tx = x; c.y = c.ty = y; c.path = null; c.moving = false;
+function changeFloor(c, to, x, y, upJob = false, silent = false, portalObj = null) {
+  if (portalObj && !hasTouchedPortal(c, portalObj)) return;
+  if (!getAdjacentStepFloor(c.f, to)) return;
+  const safePt = findSafeWalkPoint(to, x, y) || [x, y];
+  c.f = to; c.x = c.tx = safePt[0]; c.y = c.ty = safePt[1]; c.path = null; c.moving = false; c.stuckTimer = 0;
   if (silent) return;
   showFloor(to);
   if (c.id === sel) snapCameraToSelected(false);
   if (to === 'garden') ev('ga');
   if (to === 'up' || upJob) ev('up');
+  save();
 }
 
 /* Bath & Bed States */
@@ -1994,14 +2696,31 @@ function wake(o) {
   if (!t) return;
   o.lying = null;
   if (t.occ === o) t.occ = null;
-  o.x = o.tx = t.sx;
-  o.y = o.ty = t.sy;
+  const safeExit = findSafeWalkPoint(o.f, t.sx, t.sy) || [t.sx, t.sy];
+  o.x = o.tx = safeExit[0];
+  o.y = o.ty = safeExit[1];
+}
+
+function summonNearbyMealGroup(leader, centerX, centerY) {
+  const others = CH.filter(ch => ch.id !== leader.id && ch.f === 'down' && !ch.lying && !ch.bathing);
+  others.slice(0, 2).forEach((ch, idx) => {
+    stopWandering(ch);
+    const gx = clamp(centerX + (idx === 0 ? -42 : 42), 140, 340);
+    const gy = 186;
+    walk(ch, gx, gy, () => {
+      ch.nd[0] = clamp(ch.nd[0] + 20);
+      ch.nd[1] = clamp(ch.nd[1] + 10);
+      bub(ch, 'Yummy! 🍽️');
+      ui();
+      if (ch.id !== sel) releaseHeldPause(ch, 1.2);
+    }, true);
+  });
 }
 
 /* Spawning & Bag */
 const BLOCK = {
   garden: [[330, 100, 150, 100], [475, 260, 100, 75]],
-  down: [[240, 250, 225, 130], [320, 425, 170, 75], [560, 270, 240, 230]],
+  down: [CAGE_CLEAR_ZONE, [320, 425, 170, 75], [560, 270, 240, 230]],
   up: [[300, 390, 200, 110]]
 };
 function spawn(e, fl) {
@@ -2057,26 +2776,19 @@ $('#bar').addEventListener('click', e => { const b = e.target.closest('.chip'); 
 document.querySelector('.tabs').addEventListener('click', e => {
   const b = e.target.closest('button');
   if (b && b.dataset.f) {
+    const targetF = b.dataset.f;
     const c = C[sel];
-    if (c && c.f !== b.dataset.f) {
-      const pt = PORTALS.find(p => p.f === c.f && p.to === b.dataset.f);
-      if (pt) {
-        stopWandering(c);
-        walk(c, pt.walkX, pt.walkY, () => changeFloor(c, pt.to, pt.tx, pt.ty, pt.upJob));
-        return;
-      }
-      const midPt = PORTALS.find(p => p.f === c.f && p.to === 'down');
-      const finalPt = PORTALS.find(p => p.f === 'down' && p.to === b.dataset.f);
-      if (midPt && finalPt) {
-        stopWandering(c);
-        walk(c, midPt.walkX, midPt.walkY, () => {
-          changeFloor(c, 'down', midPt.tx, midPt.ty, midPt.upJob);
-          walk(c, finalPt.walkX, finalPt.walkY, () => changeFloor(c, finalPt.to, finalPt.tx, finalPt.ty, finalPt.upJob));
-        });
-        return;
-      }
+    if (c && c.f !== targetF) {
+      c.pendingOutfitTarget = null;
+      stopWandering(c);
+      travelAlongFloorPath(c, targetF, pt => {
+        changeFloor(c, pt.to, pt.tx, pt.ty, pt.upJob, false, pt);
+      }, () => {
+        showFloor(targetF);
+      }, false);
+      return;
     }
-    showFloor(b.dataset.f);
+    showFloor(targetF);
   }
 });
 
@@ -2188,6 +2900,7 @@ addEventListener('keydown', e => {
     initA();
     if (bathCharacter === c) stopBath();
     c.autoBedtimeActive = false;
+    c.pendingOutfitTarget = null;
     stopWandering(c);
     walk(c, c.x + dx * 48, c.y + dy * 48);
   }
@@ -2306,7 +3019,7 @@ function tap(e) {
     fx.push({
       x: clamp(lamp.x, 70, 730),
       y: clamp(lamp.y - 14, 45, 455),
-      text: lamp.on ? 'Lamp on' : 'Lamp off',
+      text: lamp.on ? 'Lamp on 💡' : 'Lamp off',
       life: 1.2,
       max: 1.2
     });
@@ -2334,10 +3047,12 @@ function tap(e) {
 
     if (hit.k === 'dinnerPlate') {
       const dp = hit.obj;
+      c.pendingOutfitTarget = null;
       stopWandering(c);
       walk(c, dp.x, 190, () => {
         if (!dinnerPlates.includes(dp) || !isDinnerHour()) return;
         c.nd[0] = 100;
+        c.nd[2] = clamp(c.nd[2] + 10);
         kitchenSteamTimer = 5;
         happy(c);
         bub(c, 'Full dinner! 🍽️');
@@ -2388,6 +3103,7 @@ function tap(e) {
         bub(t, 'Awake!');
         return;
       }
+      c.pendingOutfitTarget = null;
       stopWandering(c);
       stopWandering(t, true);
       t.yaw = Math.atan2(c.x - t.x, c.y - t.y);
@@ -2411,12 +3127,17 @@ function tap(e) {
 
     if (hit.k === 'portal') {
       const pt = hit.obj;
+      c.pendingOutfitTarget = null;
       stopWandering(c);
-      walk(c, pt.walkX, pt.walkY, () => changeFloor(c, pt.to, pt.tx, pt.ty, pt.upJob));
+      walk(c, pt.walkX, pt.walkY, () => {
+        if (!hasTouchedPortal(c, pt)) return;
+        changeFloor(c, pt.to, pt.tx, pt.ty, pt.upJob, false, pt);
+      });
       return;
     }
     if (hit.k === 'item') {
       const it = hit.obj;
+      c.pendingOutfitTarget = null;
       stopWandering(c);
       walk(c, it.x - 28, it.y, () => {
         if (!items.includes(it)) return;
@@ -2437,17 +3158,18 @@ function tap(e) {
         bub(sleeper, 'Out of bed!');
         return;
       }
+      c.pendingOutfitTarget = null;
       stopWandering(c);
-      walk(c, f.sx, f.sy, () => {
+      const targetDrawer = f.drawers ? (getDresserForCharacter(c, f) || f) : f;
+      walk(c, targetDrawer.sx, targetDrawer.sy, () => {
         if (f.drawers) {
           const picked = randomizeCharacterOutfit(c);
           c.anim = 1.05;
-          c.joyTimer = 1.25;
-          if (f.fx && f.fx.f) c.nd[1] = clamp(c.nd[1] + f.fx.f);
+          if (targetDrawer.fx && targetDrawer.fx.f) c.nd[1] = clamp(c.nd[1] + targetDrawer.fx.f);
           wardrobeChime();
           addPetHeart(c.x, c.y - 16, '✨');
-          bub(c, picked ? `${picked.label}! ✨` : f.say);
-          [].concat(f.ev).forEach(n => ev(n));
+          if (picked && !c.joyTimer) bub(c, `${picked.label} ✨`);
+          [].concat(targetDrawer.ev).forEach(n => ev(n));
           save();
           ui();
           return;
@@ -2463,6 +3185,7 @@ function tap(e) {
             return;
           }
           gainHappiness(c, f.fx.f || 28, f.say);
+          if (f.fx.e) c.nd[2] = clamp(c.nd[2] + f.fx.e);
           happy(c);
           c.anim = 1.35;
           [].concat(f.ev).forEach(n => ev(n));
@@ -2471,10 +3194,14 @@ function tap(e) {
         }
         if (f.bed && f.occ && f.occ !== c) return bub(c, 'Bed taken!');
         if (f.fx.h) c.nd[0] = clamp(c.nd[0] + f.fx.h);
+        if (f.fx.e) c.nd[2] = clamp(c.nd[2] + f.fx.e);
         if (f.fx.f) gainHappiness(c, f.fx.f, f.say);
         else bub(c, f.say);
         if ([].concat(f.ev).includes('tv')) tvGlowTimer = 6;
         if ([].concat(f.ev).includes('eat')) kitchenSteamTimer = 5;
+        if (f.gatherMeal) summonNearbyMealGroup(c, f.sx, f.sy);
+        if (f.mirror) addPetHeart(c.x, c.y - 18, '✨');
+        if (f.kidsToys) addPetHeart(c.x, c.y - 18, '📖');
         if (f.bed) {
           c.manualWake = false;
           lie(c, f);
@@ -2486,7 +3213,8 @@ function tap(e) {
     }
     if (hit.k === 'pet' || hit.k === 'pig') {
       const t = hit.obj, pig = hit.k === 'pig', need = pig ? 'p' : 'c';
-      const tx = pig ? 492 : t.x - 36, ty = pig ? 355 : t.y + 4;
+      const tx = pig ? 355 : t.x - 36, ty = pig ? 392 : t.y + 8;
+      c.pendingOutfitTarget = null;
       stopWandering(c);
       if (!pig) stopPetWandering(t, true);
       if (pig) wheek(true); else meow(true);
@@ -2526,7 +3254,12 @@ function tap(e) {
   if (c.f !== view) return;
 
   let x = w.x, y = w.y;
-  if (view === 'down' && x > 235 && x < 465 && y > 255 && y < 400) x = 492;
+  if (view === 'down' && isNearCage('down', x, y)) {
+    const safePt = findSafeWalkPoint('down', 355, 392) || [355, 392];
+    x = safePt[0];
+    y = safePt[1];
+  }
+  c.pendingOutfitTarget = null;
   stopWandering(c);
   addRipple(x, y);
   walk(c, x, y);
@@ -2623,6 +3356,17 @@ function drawChestOfDrawers2D(drawerObj) {
   ctx.restore();
 }
 
+function drawKidsToyCorner2D(toyObj) {
+  const { x, y, w, h } = toyObj;
+  const isHover = hoverTarget && hoverTarget.obj === toyObj;
+  ctx.save();
+  shadowOval(x + w / 2, y + h + 2, w * 0.46, 6, 0.2);
+  fillRRect(x, y, w, h, 10, '#f4d35e', isHover ? '#ffd166' : '#8d6e2e', isHover ? 2.5 : 2);
+  fillRRect(x + 8, y + 10, 22, 22, 5, '#ff758f', '#8a3245', 1.5);
+  fillRRect(x + 36, y + 12, 24, 20, 5, '#70d6ff', '#2b5e78', 1.5);
+  ctx.restore();
+}
+
 function drawFlower2D(x, y, col, tm) {
   const bob = Math.sin(tm * 2.5 + x) * 1.5;
   ctx.strokeStyle = '#4e9c46'; ctx.lineWidth = 3;
@@ -2643,13 +3387,44 @@ function drawBed2D(x, y, col, occ) {
   fillRRect(x + 6, y + 44, 78, 14, 6, '#fffdf9', '#d8d0e0', 1.5);
 }
 
+function drawWeatherOverlay(tm) {
+  const w = getWeather();
+  if (w === 'clear') return;
+  ctx.save();
+  if (w === 'rain') {
+    ctx.strokeStyle = 'rgba(195, 226, 255, 0.55)';
+    ctx.lineWidth = 1.6;
+    const count = view === 'garden' ? 46 : 18;
+    for (let i = 0; i < count; i++) {
+      const rx = ((i * 73 + tm * 140) % 860) - 30;
+      const ry = ((i * 59 + tm * 340) % 540) - 20;
+      ctx.beginPath();
+      ctx.moveTo(rx, ry);
+      ctx.lineTo(rx - 5, ry + 13);
+      ctx.stroke();
+    }
+  } else if (w === 'breeze') {
+    const count = view === 'garden' ? 16 : 6;
+    for (let i = 0; i < count; i++) {
+      const lx = ((i * 113 + tm * 75) % 860) - 30;
+      const ly = ((i * 67 + Math.sin(tm * 2 + i) * 18 + tm * 24) % 520) - 10;
+      ctx.save();
+      ctx.translate(lx, ly);
+      ctx.rotate(Math.sin(tm * 3 + i) * 0.6);
+      fillRRect(-5, -2.5, 10, 5, 2.5, i % 2 === 0 ? '#ffd166' : '#f4a261');
+      ctx.restore();
+    }
+  }
+  ctx.restore();
+}
+
 function drawGarden(tm) {
   const night = getNightOverlayAlpha();
   ctx.fillStyle = night > 0.3 ? '#3a6b44' : '#7ec468';
   ctx.fillRect(-600, -400, 2000, 1300);
   fillRRect(0, 0, 800, 500, 24, night > 0.3 ? '#477d4e' : '#8ed474', '#5fa34b', 4);
 
-  if (night > 0.25) {
+  if (night > 0.25 && getWeather() !== 'rain') {
     [[80, 55], [160, 35], [640, 45], [730, 75], [290, 150], [510, 140]].forEach(([sx, sy], idx) => {
       const tw = 0.4 + Math.abs(Math.sin(tm * 2.5 + idx)) * 0.6;
       ctx.save();
@@ -2804,8 +3579,9 @@ function drawDownstairs(tm) {
   fillRRect(538, 246, 260, 8, 4, wallCol, wallEdge, 2);
   fillRRect(536, 248, 8, 140, 4, wallCol, wallEdge, 2);
   fillRRect(536, 480, 8, 20, 4, wallCol, wallEdge, 2);
-  fillRRect(0, 492, 350, 10, 4, wallCol, wallEdge, 2);
-  fillRRect(450, 492, 354, 10, 4, wallCol, wallEdge, 2);
+  fillRRect(0, 492, 355, 10, 4, wallCol, wallEdge, 2);
+  fillRRect(445, 492, 359, 10, 4, wallCol, wallEdge, 2);
+  fillRRect(365, 491, 70, 11, 4, '#8c583a', '#52311e', 2);
 
   fillRRect(18, 12, 384, 42, 10, '#8ea4b5', '#5a6e7d', 2);
   fillRRect(30, 18, 55, 28, 6, '#cbe0f0', '#6d8291', 1.5);
@@ -2844,17 +3620,19 @@ function drawDownstairs(tm) {
     }
   }
   fillRRect(188, 448, 30, 36, 10, '#fff', '#a6c4cc', 2);
-  fillRRect(184, 260, 42, 22, 8, '#fff', '#a6c4cc', 2);
+  fillRRect(184, 260, 42, 22, 8, '#e8f8fc', '#72b6c7', 2);
 
   fillRRect(570, 255, 200, 185, 14, '#c49a70', '#7d5b3b', 2.5);
   for (let sy = 265; sy < 435; sy += 15) {
     fillRRect(574, sy, 192, 11, 4, '#e0b88d', '#9c744c', 1);
   }
 
-  fillRRect(258, 262, 190, 104, 14, '#f7e59c', '#8fa8c8', 3);
-  circle(418, 340, 11, '#e86f5c', '#9e3e30', 2);
+  const [cx, cy, cw, ch] = CAGE_BOX;
+  shadowOval(cx + cw / 2, cy + ch + 3, cw * 0.48, 6, 0.2);
+  fillRRect(cx, cy, cw, ch, 12, '#f7e59c', '#8fa8c8', 2.5);
+  circle(cx + cw - 18, cy + ch - 18, 9, '#e86f5c', '#9e3e30', 1.8);
   const avgPigHu = Object.values(G).reduce((a, b) => a + b.hu, 0) / PIGS.length;
-  if (avgPigHu > 28) circle(418, 340, 7, '#7cb548');
+  if (avgPigHu > 28) circle(cx + cw - 18, cy + ch - 18, 5.5, '#7cb548');
 }
 
 function drawUpstairs(tm) {
@@ -2898,6 +3676,7 @@ function drawUpstairs(tm) {
   drawBed2D(620, 350, '#e0b865', FUR[18].occ);
 
   FUR.filter(f => f.f === 'up' && f.drawers).forEach(dObj => drawChestOfDrawers2D(dObj));
+  FUR.filter(f => f.f === 'up' && f.kidsToys).forEach(tObj => drawKidsToyCorner2D(tObj));
 
   FUR.filter(f => f.f === 'up' && f.bed && f.occ).forEach((bedObj, idx) => {
     const floatY = ((tm * 18 + idx * 14) % 26);
@@ -3047,23 +3826,23 @@ function drawPortals() {
 }
 
 function drawGuineaPig(gp, tm) {
-  const hop = gp.anim > 0 ? Math.abs(Math.sin(tm * 14)) * 7 : Math.abs(Math.sin(tm * 3 + gp.phase)) * 1.2;
+  const hop = gp.anim > 0 ? Math.abs(Math.sin(tm * 14)) * 6 : Math.abs(Math.sin(tm * 3 + gp.phase)) * 1.1;
   const x = gp.x, y = gp.y - hop;
-  shadowOval(gp.x, gp.y + 7, 13, 5, 0.2);
+  shadowOval(gp.x, gp.y + 6, 11, 4.5, 0.2);
   ctx.save();
   ctx.translate(x, y);
-  fillRRect(-13, -8, 26, 16, 8, gp.col, '#261f2e', 1.8);
-  if (gp.patch) fillRRect(-4, -7, 11, 13, 5, gp.patch);
-  circle(9, -6, 3.5, '#f4a6b8', '#261f2e', 1.2);
-  circle(8, -1, 1.8, '#111');
-  circle(13, 1, 2, '#ff8fa3');
+  fillRRect(-11, -7, 22, 14, 7, gp.col, '#261f2e', 1.7);
+  if (gp.patch) fillRRect(-3.5, -6, 9, 11, 4.5, gp.patch);
+  circle(7.5, -5, 3, '#f4a6b8', '#261f2e', 1.1);
+  circle(6.8, -1, 1.6, '#111');
+  circle(11, 1, 1.8, '#ff8fa3');
   ctx.restore();
 
   if (gp.hu < 30) {
     ctx.save();
-    ctx.font = '13px sans-serif';
+    ctx.font = '12px sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('🍽️', gp.x, gp.y - 16);
+    ctx.fillText('🍽️', gp.x, gp.y - 14);
     ctx.restore();
   }
 }
@@ -3105,6 +3884,7 @@ function drawCat(p, tm) {
   }
 }
 
+/* Restored Original Chibi Character Renderer */
 function drawChibi(c, tm) {
   const isSel = c.id === sel;
   const sc = c.kid ? 0.84 : 1.0;
@@ -3245,7 +4025,7 @@ function drawChibi(c, tm) {
 
   const minNeed = Math.min(...c.nd);
   if (minNeed < 25) {
-    const icon = ['🍽️', '😊'][c.nd.indexOf(minNeed)];
+    const icon = ['🍽️', '😊', '⚡'][c.nd.indexOf(minNeed)];
     fillRRect(-12, -77, 24, 18, 9, '#fff', '#2b1f38', 1.8);
     ctx.font = '12px sans-serif'; ctx.textAlign = 'center';
     ctx.fillText(icon, 0, -64);
@@ -3326,170 +4106,211 @@ function loop(now) {
 
   if (!document.hidden && !paused) {
     advanceGameMinutes(dt * (fastClock ? 12 : 1));
-  }
-  syncDinnerPlates();
-  syncKidsBedtimeSchedule(false);
-  updateDigitalClock();
-  updateCanvasSize();
+    weatherTimer += dt * (fastClock ? 6 : 1);
+    if (weatherTimer >= 95) {
+      weatherTimer = 0;
+      weatherIndex = (weatherIndex + 1) % WEATHER_MODES.length;
+    }
+    updateDigitalClock();
+    syncDinnerPlates();
+    syncSleepwearRoutine();
+    syncBedtimeSchedule(false);
+    playWeatherAmbiance(dt);
 
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const rw = viewW, rh = viewH;
-
-  if (!paused) {
-    CH.forEach(c => {
-      if (c.resumeTimer > 0) {
-        c.resumeTimer = Math.max(0, c.resumeTimer - dt);
-        if (c.resumeTimer === 0 && c.id !== sel && !c.heldPaused) {
-          triggerWanderStep(c, true);
-        }
-      }
-    });
-
-    PETS.forEach(p => {
-      if (p.resumeTimer > 0) {
-        p.resumeTimer = Math.max(0, p.resumeTimer - dt);
-        if (p.resumeTimer === 0 && !p.heldPaused) {
-          triggerPetWanderStep(p, true);
-        }
-      }
-    });
-
-    movers.forEach(o => {
-      if (o.anim > 0) o.anim -= dt;
-      if (o.joyTimer > 0) o.joyTimer -= dt;
-      if (o.moving) {
-        const dx = o.tx - o.x, dy = o.ty - o.y, d = Math.hypot(dx, dy), st = o.sp * dt;
-        if (d <= st) {
-          o.x = o.tx; o.y = o.ty;
-          if (o.path && o.pathIndex < o.path.length - 1) {
-            o.pathIndex++;
-            [o.tx, o.ty] = o.path[o.pathIndex];
-          } else {
-            o.moving = false; o.path = null; o._isWanderMove = false;
-            const cb = o.cb; o.cb = null;
-            if (cb) cb();
-          }
-        } else {
-          o.x += dx / d * st;
-          o.y += dy / d * st;
-          o.yaw = Math.atan2(dx, dy);
-        }
-      }
-    });
-
-    Object.values(G).forEach(gp => { if (gp.anim > 0) gp.anim -= dt; });
-    if (tvGlowTimer > 0) tvGlowTimer -= dt;
+    if (tvGlowTimer > 0) tvGlowTimer = Math.max(0, tvGlowTimer - dt);
     if (kitchenSteamTimer > 0) {
-      kitchenSteamTimer -= dt;
-      if (Math.random() < 0.35) {
-        steamPuffs.push({ x: 165 + (Math.random() - 0.5) * 35, y: 35, r: 4 + Math.random() * 3, life: 1.2, max: 1.2 });
+      kitchenSteamTimer = Math.max(0, kitchenSteamTimer - dt);
+      if (Math.random() < 0.45) {
+        steamPuffs.push({ x: 225 + (Math.random() - 0.5) * 90, y: 138, r: 4 + Math.random() * 4, life: 1.1, max: 1.1 });
       }
     }
     for (let i = steamPuffs.length - 1; i >= 0; i--) {
-      steamPuffs[i].life -= dt;
-      steamPuffs[i].y -= dt * 14;
-      steamPuffs[i].r += dt * 2.5;
-      if (steamPuffs[i].life <= 0) steamPuffs.splice(i, 1);
+      const sp = steamPuffs[i];
+      sp.life -= dt;
+      sp.y -= dt * 16;
+      sp.r += dt * 4;
+      if (sp.life <= 0) steamPuffs.splice(i, 1);
     }
+
+    movers.forEach(o => {
+      if (o.anim > 0) o.anim = Math.max(0, o.anim - dt);
+      if (o.joyTimer > 0) o.joyTimer = Math.max(0, o.joyTimer - dt);
+      if (o.resumeTimer > 0) {
+        o.resumeTimer = Math.max(0, o.resumeTimer - dt);
+        if (o.resumeTimer === 0 && !o.heldPaused && !o.moving && !o.lying) {
+          if (o.id !== sel && o.kid === undefined) triggerPetWanderStep(o, true);
+          else if (o.id !== sel && !o.pendingOutfitTarget) triggerWanderStep(o, true);
+        }
+      }
+
+      if (o.moving && o.path && o.path.length) {
+        const prevX = o.x, prevY = o.y;
+        const [wx, wy] = o.path[o.pathIndex];
+        const dx = wx - o.x, dy = wy - o.y, d = Math.hypot(dx, dy);
+        if (d < 4) {
+          o.x = wx; o.y = wy;
+          o.pathIndex++;
+          if (o.pathIndex >= o.path.length) {
+            o.moving = false; o.path = null; o.stuckTimer = 0;
+            const wasWander = Boolean(o._isWanderMove);
+            o._isWanderMove = false;
+            const cb = o.cb; o.cb = null;
+            if (cb) cb();
+            if (wasWander && o.id !== sel && !o.lying && !o.moving && !o.pendingOutfitTarget) {
+              o.resumeTimer = o.kid === undefined ? 1.4 : 1.9;
+            }
+          } else {
+            o.tx = o.path[o.pathIndex][0];
+            o.ty = o.path[o.pathIndex][1];
+          }
+        } else {
+          const step = Math.min(d, o.sp * dt);
+          o.x += dx / d * step;
+          o.y += dy / d * step;
+          const hitWall = constrainToFloor(o, prevX, prevY);
+          const movedDist = Math.hypot(o.x - prevX, o.y - prevY);
+          if (movedDist < step * 0.35 || hitWall) {
+            o.stuckTimer = (o.stuckTimer || 0) + dt;
+            if (o.stuckTimer > 0.32) {
+              o.stuckTimer = 0;
+              if (nudgeOutOfCageClearance(o)) {
+                if (o.goalX !== undefined && o.goalY !== undefined) {
+                  o.path = route(o.f, o.x, o.y, o.goalX, o.goalY);
+                  o.pathIndex = 0;
+                }
+              } else {
+                const safePt = findSafeWalkPoint(o.f, o.x, o.y);
+                if (safePt) { o.x = safePt[0]; o.y = safePt[1]; }
+                o.moving = false; o.path = null; o._isWanderMove = false;
+                const cb = o.cb; o.cb = null;
+                if (cb) cb();
+              }
+            }
+          } else {
+            o.stuckTimer = 0;
+          }
+          o.yaw = Math.atan2(dx, dy);
+        }
+      }
+      if (nudgeOutOfCageClearance(o)) {
+        ui();
+      }
+    });
+
+    Object.values(G).forEach(gp => {
+      if (gp.anim > 0) gp.anim = Math.max(0, gp.anim - dt);
+    });
   }
 
-  /* Locked follow camera with smooth character-to-character fly transition */
-  const targetChar = C[sel];
-  let renderZoom = cam.zoom;
-  if (targetChar) {
-    if (cam.fly && cam.fly.toId === targetChar.id) {
-      cam.fly.elapsed += dt;
-      const rawT = Math.min(1, cam.fly.elapsed / cam.fly.duration);
-      const easeT = easeInOutCubic(rawT);
-      if (!cam.fly.switchedFloor && rawT >= 0.45) {
-        cam.fly.switchedFloor = true;
-        showFloor(targetChar.f);
-      }
-      const destPt = getCharCameraTarget(targetChar);
-      cam.x = cam.tx = cam.fly.fromX + (destPt.x - cam.fly.fromX) * easeT;
-      cam.y = cam.ty = cam.fly.fromY + (destPt.y - cam.fly.fromY) * easeT;
-      const swoop = Math.sin(rawT * Math.PI) * 0.14;
-      renderZoom = Math.max(0.85, cam.fly.baseZoom - swoop);
-      if (rawT >= 1) {
-        if (view !== targetChar.f) showFloor(targetChar.f);
-        cam.x = cam.tx = destPt.x;
-        cam.y = cam.ty = destPt.y;
-        renderZoom = cam.zoom;
-        cam.fly = null;
-      }
-    } else {
+  /* Locked Follow Camera onto Selected Character */
+  const activeChar = C[sel];
+  if (cam.fly) {
+    cam.fly.elapsed += dt;
+    const rawT = clamp(cam.fly.elapsed / cam.fly.duration, 0, 1);
+    const t = easeInOutCubic(rawT);
+    const targetPt = getCharCameraTarget(activeChar);
+
+    if (!cam.fly.switchedFloor && rawT >= 0.45) {
+      cam.fly.switchedFloor = true;
+      showFloor(activeChar.f);
+      cam.fly.fromX = targetPt.x;
+      cam.fly.fromY = targetPt.y;
+    }
+
+    const curX = cam.fly.fromX + (targetPt.x - cam.fly.fromX) * t;
+    const curY = cam.fly.fromY + (targetPt.y - cam.fly.fromY) * t;
+    cam.x = cam.tx = curX;
+    cam.y = cam.ty = curY;
+
+    if (rawT >= 1) {
       cam.fly = null;
-      if (view !== targetChar.f) {
-        showFloor(targetChar.f);
-      }
-      const targetPt = getCharCameraTarget(targetChar);
-      cam.x = cam.tx = targetPt.x;
-      cam.y = cam.ty = targetPt.y;
+      showFloor(activeChar.f);
+      const finalPt = getCharCameraTarget(activeChar);
+      cam.x = cam.tx = finalPt.x;
+      cam.y = cam.ty = finalPt.y;
     }
+  } else if (activeChar) {
+    if (view !== activeChar.f) {
+      showFloor(activeChar.f);
+    }
+    const targetPt = getCharCameraTarget(activeChar);
+    const followFactor = 1 - Math.exp(-12 * dt);
+    cam.x += (targetPt.x - cam.x) * followFactor;
+    cam.y += (targetPt.y - cam.y) * followFactor;
+    cam.tx = targetPt.x;
+    cam.ty = targetPt.y;
   }
 
+  updateCanvasSize();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
   ctx.save();
   ctx.scale(dpr, dpr);
-  const night = getNightOverlayAlpha();
-  ctx.fillStyle = view === 'garden' ? (night > 0.3 ? '#294c33' : '#6db858') : '#1e192b';
-  ctx.fillRect(0, 0, rw, rh);
+  ctx.fillStyle = '#1e192b';
+  ctx.fillRect(0, 0, viewW, viewH);
 
-  const s = cam.baseScale * renderZoom;
-  ctx.translate(rw / 2, rh / 2 + 12);
+  const s = cam.baseScale * cam.zoom;
+  ctx.translate(viewW / 2, viewH / 2 + 12);
   ctx.scale(s, s);
   ctx.translate(-cam.x, -cam.y);
 
-  if (view === 'garden') {
-    drawGarden(tm);
-    const outTint = getOutdoorTint();
-    if (outTint) {
-      ctx.save();
-      ctx.fillStyle = `rgba(${outTint.r}, ${outTint.g}, ${outTint.b}, ${outTint.a})`;
-      fillRRect(-600, -400, 2000, 1300, 0);
-      ctx.restore();
-    }
-  } else if (view === 'down') {
-    drawDownstairs(tm);
-    drawIndoorLighting();
-  } else {
-    drawUpstairs(tm);
-    drawIndoorLighting();
-  }
+  if (view === 'garden') drawGarden(tm);
+  else if (view === 'down') drawDownstairs(tm);
+  else drawUpstairs(tm);
 
-  drawLamps();
-  drawWindowsAndCurtains();
   drawPortals();
+  drawItems(tm);
 
   if (view === 'down') {
     Object.values(G).forEach(gp => drawGuineaPig(gp, tm));
   }
 
-  drawItems(tm);
-  drawRipplesAndHearts(paused ? 0 : dt);
+  /* Indoor lighting under lamps & curtains so characters always layer over curtains and lamps */
+  drawIndoorLighting();
+  drawLamps();
+  drawWindowsAndCurtains();
 
-  const drawList = [
-    ...CH.filter(c => c.f === view).map(c => ({ y: c.y, fn: () => drawChibi(c, tm) })),
-    ...PETS.filter(p => p.f === view).map(p => ({ y: p.y, fn: () => drawCat(p, tm) }))
-  ].sort((a, b) => a.y - b.y);
-  drawList.forEach(d => d.fn());
+  /* Characters, cats, and guinea pigs drawn on top of lamps and curtains */
+  const drawables = [];
+  if (view === 'down') {
+    Object.values(G).forEach(gp => drawables.push({ y: gp.y, draw: () => drawGuineaPig(gp, tm) }));
+  }
+  PETS.forEach(p => {
+    if (p.f === view) drawables.push({ y: p.y, draw: () => drawCat(p, tm) });
+  });
+  CH.forEach(c => {
+    if (c.f === view) drawables.push({ y: c.y, draw: () => drawChibi(c, tm) });
+  });
+  drawables.sort((a, b) => a.y - b.y).forEach(d => d.draw());
 
-  drawBubbles(paused ? 0 : dt);
+  drawWeatherOverlay(tm);
+
+  const outdoorTint = getOutdoorTint();
+  if (outdoorTint && view === 'garden') {
+    ctx.save();
+    ctx.fillStyle = `rgba(${outdoorTint.r}, ${outdoorTint.g}, ${outdoorTint.b}, ${outdoorTint.a.toFixed(3)})`;
+    fillRRect(-600, -400, 2000, 1300);
+    ctx.restore();
+  }
+
+  drawRipplesAndHearts(dt);
+  drawBubbles(dt);
+
   ctx.restore();
-
   requestAnimationFrame(loop);
 }
 
-try {
-  const initialSave = readSavedData();
-  if (initialSave) applySavedData(initialSave);
-} catch (e) {}
-
-updateCanvasSize();
+/* Boot */
 renderSelfies();
-showFloor(view);
-snapCameraToSelected(false);
-ui();
+updateCanvasSize();
+updateDigitalClock();
 refreshStartMenuSaveUI();
+updateRotatingHint();
+const initialSave = readSavedData();
+if (initialSave) {
+  applySavedData(initialSave);
+} else {
+  resetWorldEntities();
+}
 initWandering();
 requestAnimationFrame(loop);
 })();
