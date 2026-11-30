@@ -24,7 +24,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 #timeSpeedBtn.fast{background:#ffd166;color:#2b1f38}
 #qbar{flex:1;min-width:120px;height:28px;border-radius:14px;background:rgba(255,255,255,.12);position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.1)}
 #qfill{height:100%;width:0;background:linear-gradient(90deg,#f78c6b,#ffd166);transition:width .35s cubic-bezier(.34,1.56,.64,1)}
-#qtxt{position:absolute;inset:0;padding:0 8px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 3px rgba(0,0,0,.65)}
+#qvisual{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,18px);font-size:clamp(19px,3.2vw,27px);line-height:1;text-shadow:0 2px 4px rgba(0,0,0,.45);pointer-events:none}#qvisual .task-picture{display:inline-flex;align-items:center;justify-content:center;min-width:30px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.2))}#qvisual .task-progress{font-size:clamp(12px,2vw,16px);letter-spacing:2px;color:#fff;opacity:.95}
 .tabs{display:flex;gap:5px;align-items:center;flex:none}
 .tabs button{border:none;background:rgba(255,255,255,.1);color:#eee;font-size:12px;font-weight:700;padding:7px 10px;min-height:34px;border-radius:12px;cursor:pointer;transition:transform .12s,background .2s;white-space:nowrap;touch-action:manipulation}
 .tabs button.on{background:#ffd166;color:#2b1f38;transform:scale(1.03)}
@@ -141,7 +141,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
       <span id="phaseBadge">☀️</span>
       <button id="timeSpeedBtn" type="button" title="Toggle clock speed (T)">1x</button>
     </div>
-    <div id="qbar"><div id="qfill"></div><span id="qtxt"></span></div>
+    <div id="qbar" role="img" aria-label="Picture task"><div id="qfill"></div><span id="qvisual" aria-hidden="true"></span></div>
     <div class="tabs">
       <button id="homeBtn" type="button" title="Save & return to game menu">Menu</button>
       <button type="button" data-f="garden">🌷 Garden</button>
@@ -237,7 +237,7 @@ const wrapEl = $('#wrap');
 const ctx = cv.getContext('2d');
 
 const WORLD_W = 800, WORLD_H = 500;
-const SAVE_KEY = 'fh_2d_v2';
+const SAVE_KEY = 'fh_2d_v3';
 const BATH_POS = { x: 91, y: 462 };
 const BATH_EXIT = { x: 90, y: 405 };
 const DEFAULT_FOLLOW_ZOOM = 1.18;
@@ -246,7 +246,7 @@ const MAX_FOLLOW_ZOOM = 1.85;
 
 /* Compact Guinea Pig Cage Bounds in Hallway ('down') */
 const CAGE_BOX = [272, 272, 166, 86];
-const CAGE_CLEAR_ZONE = [258, 258, 194, 114];
+const CAGE_CLEAR_ZONE = [266, 266, 178, 98];
 const SAFE_HALLWAY_ANCHORS = [
   [355, 392],
   [305, 415],
@@ -320,11 +320,6 @@ const OUTFIT_PREFS = {
   tilly: { fav: 0, dislike: 3 }
 };
 
-/* Dedicated Dresser Fur Indices Per Character:
-   FUR[19] = Mummy's room dresser
-   FUR[20] = Mum's room dresser
-   FUR[21] = Kids' room upper dresser (Eleanor)
-   FUR[22] = Kids' room lower dresser (Isaac & Tilly) */
 const CHAR_DRESSER_FUR_INDEX = {
   mummy: 19,
   mum: 20,
@@ -342,7 +337,7 @@ const GAME_HINTS = [
   'Kids head to bed from 8:00 PM to 6:00 AM, and Mummy & Mum go to their own beds from 11:00 PM to 6:00 AM!',
   'Tap chests of drawers to change outfits—favourite outfits give a mood boost, while disliked ones trigger a re-roll!',
   'Family members also walk over to chat with each other and pet or feed the cats and guinea pigs.',
-  'Watch the sky and windows for gentle rain and drifting leaves as time passes.'
+  'Earn stars on jobs to unlock Sausages, Chicken Nuggets, Burgers, Chinese Food, Camera, Tablet, and Mobile Phone!'
 ];
 let currentHintIndex = 0;
 
@@ -372,6 +367,28 @@ let weatherTimer = 0;
 
 function getWeather() {
   return WEATHER_MODES[weatherIndex % WEATHER_MODES.length];
+}
+
+// The automatic overnight fast-forward only activates when every family member
+// is safely in their own assigned bed (not merely lying on any piece of furniture).
+function areAllCharactersInBed() {
+  return CHAR_BED_ASSIGNMENTS.length === 5 && CHAR_BED_ASSIGNMENTS.every(({ id, furIndex }) => {
+    const character = C[id];
+    const bed = FUR[furIndex];
+    return Boolean(character && bed && bed.bed && character.lying === bed && bed.occ === character);
+  });
+}
+
+function updateTimeSpeedButton() {
+  const button = $('#timeSpeedBtn');
+  if (!button) return;
+  const allAsleep = areAllCharactersInBed();
+  const label = allAsleep ? '20x' : (fastClock ? '12x' : '1x');
+  if (button.textContent !== label) button.textContent = label;
+  button.classList.toggle('fast', allAsleep || fastClock);
+  button.title = allAsleep
+    ? 'Everyone is asleep — time is automatically running at 20x'
+    : 'Toggle clock speed (T)';
 }
 
 function advanceGameMinutes(deltaMinutes) {
@@ -612,6 +629,10 @@ const wheek = (quick = false) => {
 };
 const chime = () => [660, 830, 990, 1320].forEach((f, i) => tn(f, f * 1.01, 0.28, i * 0.09, 'sine', 0.16));
 const strum = () => [261.6, 329.6, 392.0, 523.3].forEach((f, i) => tn(f, f * 1.005, 0.42, i * 0.07, 'triangle', 0.15));
+const snapChime = () => {
+  tn(880, 1320, 0.09, 0, 'sine', 0.14);
+  tn(1174.66, 1567.98, 0.14, 0.07, 'triangle', 0.12);
+};
 const popSound = () => tn(420, 780, 0.08, 0, 'sine', 0.12);
 const wardrobeChime = () => {
   initA();
@@ -670,7 +691,7 @@ const CH = [
 const C = {}, movers = [];
 CH.forEach(c => {
   c.yaw = 0; c.sp = 175; c.anim = 0;
-  c.nd = [74, 74, 78]; // [Hunger, Happiness, Energy]
+  c.nd = [74, 74, 78];
   c.wandering = false;
   c.heldPaused = false;
   c.resumeTimer = 0;
@@ -1132,14 +1153,14 @@ function getNextFloorPortal(c, targetFloor) {
 
 function hasTouchedPortal(c, pt) {
   if (!c || !pt || c.f !== pt.f) return false;
-  const pad = 14;
+  const pad = 22;
   const touchesBox = (
     c.x >= pt.x - pad &&
     c.x <= pt.x + pt.w + pad &&
     c.y >= pt.y - pad &&
     c.y <= pt.y + pt.h + pad
   );
-  const nearWalkAnchor = Math.hypot(c.x - pt.walkX, c.y - pt.walkY) <= 18;
+  const nearWalkAnchor = Math.hypot(c.x - pt.walkX, c.y - pt.walkY) <= 28;
   return touchesBox || nearWalkAnchor;
 }
 
@@ -1166,22 +1187,29 @@ function travelAlongFloorPath(c, targetFloor, onEachFloor, onComplete, isWander 
   }, isWander);
 }
 
-/* Bag & Jobs */
+/* Rearranged Bag Items (Existing + New Items, Higher Star Unlock Costs) */
 const BAG = [
   ['⚽', 'Ball', 'tc', 0],
-  ['🧸', 'Teddy', 't', 0],
   ['🥕', 'Carrot', 'ph', 0],
-  ['🌿', 'Hay', 'p', 0],
   ['🐟', 'Fish treat', 'c', 0],
   ['🍰', 'Cake', 'h', 0],
-  ['🍎', 'Apple', 'ph', 0],
-  ['📖', 'Book', 't', 0],
-  ['🧼', 'Bubbles', 'w', 0],
-  ['🎈', 'Balloon', 'tc', 4],
-  ['🪁', 'Kite', 'tk', 6],
-  ['🎨', 'Paints', 'ta', 8],
-  ['🍕', 'Pizza', 'h', 10],
-  ['🎸', 'Guitar', 'tg', 12]
+  ['🌭', 'Sausages', 'h', 0],
+  ['🍗', 'Chicken Nuggets', 'h', 5],
+  ['🍎', 'Apple', 'ph', 8],
+  ['🌿', 'Hay', 'p', 10],
+  ['🧸', 'Teddy', 't', 12],
+  ['📖', 'Book', 't', 14],
+  ['🍔', 'Burgers', 'h', 16],
+  ['🧼', 'Bubbles', 'w', 18],
+  ['🥡', 'Chinese Food', 'h', 20],
+  ['🎈', 'Balloon', 'tc', 22],
+  ['📷', 'Camera', 'tm', 25],
+  ['🪁', 'Kite', 'tk', 28],
+  ['📲', 'Tablet', 'tm', 30],
+  ['🎨', 'Paints', 'ta', 32],
+  ['📱', 'Mobile Phone', 'tm', 34],
+  ['🍕', 'Pizza', 'h', 36],
+  ['🎸', 'Guitar', 'tg', 40]
 ];
 
 const ALL_JOBS = [
@@ -1190,8 +1218,8 @@ const ALL_JOBS = [
   ['Play with a toy ⚽', 'pl', 2, null],
   ['Have someone eat 🍰', 'eat', 1, null],
   ['Cuddle a cat', 'cu', 2, null],
-  ['Give 3 guinea pigs food 🌿', 'fp', 3, null],
-  ['Blow some bubbles 🧼', 'w', 1, null],
+  ['Give 3 guinea pigs food 🌿', 'fp', 3, '🌿'],
+  ['Blow some bubbles 🧼', 'w', 1, '🧼'],
   ['Visit the garden', 'ga', 1, null],
   ['Visit upstairs 🛏️', 'up', 1, null],
   ['Take a cosy nap', 'nap', 1, null],
@@ -1422,8 +1450,7 @@ function applySavedData(s) {
     weatherIndex = ((s.weatherIndex % WEATHER_MODES.length) + WEATHER_MODES.length) % WEATHER_MODES.length;
   }
   fastClock = Boolean(s.fastClock);
-  $('#timeSpeedBtn').textContent = fastClock ? '12x' : '1x';
-  $('#timeSpeedBtn').classList.toggle('fast', fastClock);
+  updateTimeSpeedButton();
 
   musicMuted = Boolean(s.musicMuted);
   $('#musicBtn').classList.toggle('muted', musicMuted);
@@ -1894,7 +1921,7 @@ function pickFreeRoamPoint(f) {
     const ry = 55 + Math.random() * 415;
     if (isNearCage(f, rx, ry)) continue;
     const free = findSafeWalkPoint(f, rx, ry);
-    if (free && !blocked(f, free[0], free[1], 14) && !isNearCage(f, free[0], free[1])) return free;
+    if (free && !blocked(f, free[0], free[1], 10) && !isNearCage(f, free[0], free[1])) return free;
   }
   return findSafeWalkPoint(f, 355, 392) || [355, 392];
 }
@@ -2253,9 +2280,19 @@ function happy(c) {
   bub(c, c.kid ? 'Hee hee!' : 'Hehe!');
 }
 
-function use(t, fl) {
+function use(t, fl, itemEmoji = '') {
   const prevHap = t.nd[1];
-  if (fl.includes('h')) { t.nd[0] = clamp(t.nd[0] + 45); ev('eat'); }
+  if (fl.includes('h')) {
+    const foodBoost = itemEmoji === '🥡' ? 55 : (itemEmoji === '🍔' || itemEmoji === '🍗' ? 50 : 45);
+    t.nd[0] = clamp(t.nd[0] + foodBoost);
+    ev('eat');
+  }
+  if (fl.includes('m')) {
+    snapChime();
+    gainHappiness(t, 45, itemEmoji === '📷' ? 'Say cheese! 📸' : 'Checking feed ✨');
+    addPetHeart(t.x, t.y - 18, '✨');
+    ev('pl');
+  }
   if (fl.includes('t')) { gainHappiness(t, 40); ev('pl'); }
   if (fl.includes('k')) { gainHappiness(t, 55, 'Soaring high!'); t.anim = 1.6; ev('pl'); }
   if (fl.includes('a')) { gainHappiness(t, 50, 'Masterpiece!'); ev('paint'); ev('pl'); }
@@ -2284,10 +2321,38 @@ function ev(n) {
   } else save();
   hud();
 }
+/* Picture-only job prompts: visual symbols replace written objectives. */
+const JOB_PICTURES = {
+  fp: ['🐹', '🥕'],
+  fc: ['🐱', '🐟'],
+  pl: ['🧒', '⚽'],
+  eat: ['🍰', '😋'],
+  cu: ['🐱', '🤗'],
+  w: ['🫧', '🛁'],
+  ga: ['🌷', '🦋'],
+  up: ['🪜', '🛏️'],
+  nap: ['😴', '🛌'],
+  cp: ['🐹', '💗'],
+  hug: ['🧒', '🤗', '💗'],
+  fridge: ['🧒', '🧊', '🍎'],
+  sofa: ['🛋️', '😊'],
+  flower: ['👃', '🌸'],
+  guitar: ['🧒', '🎸'],
+  paint: ['🧒', '🎨']
+};
+
 function hud() {
   const q = currentJob();
+  const pictures = JOB_PICTURES[q[1]] || ['⭐'];
+  const visual = $('#qvisual');
   $('#stars').textContent = '⭐ ' + stars;
-  $('#qtxt').textContent = 'Job: ' + q[0] + (q[2] > 1 ? ` (${qn}/${q[2]})` : '');
+  visual.innerHTML = pictures.map((picture, i) =>
+    `<span class="task-picture">${picture}</span>`
+  ).join('') + (q[2] > 1
+    ? `<span class="task-progress">${'●'.repeat(qn)}${'○'.repeat(q[2] - qn)}</span>`
+    : '');
+  const progressText = q[2] > 1 ? `, ${qn} of ${q[2]} completed` : '';
+  $('#qbar').setAttribute('aria-label', 'Picture task: ' + q[0] + progressText);
   $('#qfill').style.width = (qn / q[2] * 100) + '%';
 }
 
@@ -2400,17 +2465,17 @@ function nudgeOutOfCageClearance(o) {
   const minD = Math.min(dLeft, dRight, dTop, dBottom);
 
   let nx = o.x, ny = o.y;
-  if (minD === dBottom) ny = zy + zh + 6;
-  else if (minD === dTop) ny = zy - 6;
-  else if (minD === dRight) nx = zx + zw + 6;
-  else nx = zx - 6;
+  if (minD === dBottom) ny = zy + zh + 5;
+  else if (minD === dTop) ny = zy - 5;
+  else if (minD === dRight) nx = zx + zw + 5;
+  else nx = zx - 5;
 
-  if (!blocked('down', nx, ny, 10)) {
+  if (!blocked('down', nx, ny, 8)) {
     o.x = nx;
     o.y = ny;
     return true;
   }
-  const anchor = SAFE_HALLWAY_ANCHORS.find(([ax, ay]) => !blocked('down', ax, ay, 11));
+  const anchor = SAFE_HALLWAY_ANCHORS.find(([ax, ay]) => !blocked('down', ax, ay, 9));
   if (anchor) {
     o.x = anchor[0];
     o.y = anchor[1];
@@ -2425,21 +2490,21 @@ const NAV = {
   up: [[0, 0, 800, 500], [0, 0, 300, 48], [0, 247, 300, 8], [498, 0, 8, 200], [498, 270, 8, 230], [300, 0, 6, 90], [300, 160, 6, 170], [300, 400, 6, 100], [20, 45, 115, 165], [20, 305, 115, 165], [610, 15, 115, 165], [610, 175, 115, 165], [610, 335, 115, 165], [504, 66, 22, 72], [504, 346, 22, 72], [540, 430, 68, 52]]
 };
 const cell = 20;
-function blocked(f, x, y, pad = 12) {
-  if (x < 28 || x > 772 || y < 30 || y > 484) return true;
+function blocked(f, x, y, pad = 10) {
+  if (x < 24 || x > 776 || y < 26 || y > 486) return true;
   return (NAV[f] || []).slice(1).some(r => x >= r[0] - pad && x <= r[0] + r[2] + pad && y >= r[1] - pad && y <= r[1] + r[3] + pad);
 }
 function hasRoomClearance(f, x, y) {
-  if (blocked(f, x, y, 14)) return false;
+  if (blocked(f, x, y, 10)) return false;
   if (isNearCage(f, x, y)) return false;
-  const checks = [[9, 0], [-9, 0], [0, 9], [0, -9]];
-  return checks.every(([ox, oy]) => !blocked(f, x + ox, y + oy, 10));
+  const checks = [[6, 0], [-6, 0], [0, 6], [0, -6]];
+  return checks.every(([ox, oy]) => !blocked(f, x + ox, y + oy, 7));
 }
 function findSafeWalkPoint(f, x, y) {
-  const cx = clamp(x, 32, 768);
-  const cy = clamp(y, 36, 484);
+  const cx = clamp(x, 28, 772);
+  const cy = clamp(y, 32, 486);
   if (hasRoomClearance(f, cx, cy)) return [cx, cy];
-  if (!blocked(f, cx, cy, 10)) return [cx, cy];
+  if (!blocked(f, cx, cy, 8)) return [cx, cy];
 
   if (f === 'down' && isNearCage('down', cx, cy)) {
     const sortedAnchors = [...SAFE_HALLWAY_ANCHORS].sort((a, b) => Math.hypot(a[0] - cx, a[1] - cy) - Math.hypot(b[0] - cx, b[1] - cy));
@@ -2448,12 +2513,12 @@ function findSafeWalkPoint(f, x, y) {
     }
   }
 
-  for (let rad = 16; rad <= 180; rad += 16) {
+  for (let rad = 12; rad <= 180; rad += 12) {
     let best = null;
     let bestDist = Infinity;
     for (let ang = 0; ang < Math.PI * 2; ang += Math.PI / 8) {
-      const px = clamp(cx + Math.cos(ang) * rad, 32, 768);
-      const py = clamp(cy + Math.sin(ang) * rad, 36, 484);
+      const px = clamp(cx + Math.cos(ang) * rad, 28, 772);
+      const py = clamp(cy + Math.sin(ang) * rad, 32, 486);
       if (hasRoomClearance(f, px, py)) {
         const d = Math.hypot(px - cx, py - cy);
         if (d < bestDist) {
@@ -2468,14 +2533,14 @@ function findSafeWalkPoint(f, x, y) {
 }
 function constrainToFloor(o, prevX, prevY) {
   if (o.lying || o.bathing) return false;
-  if (!blocked(o.f, o.x, o.y, 10)) return false;
-  if (!blocked(o.f, o.x, prevY, 10)) {
+  if (!blocked(o.f, o.x, o.y, 7)) return false;
+  if (!blocked(o.f, o.x, prevY, 7)) {
     o.y = prevY;
-    return true;
+    return false;
   }
-  if (!blocked(o.f, prevX, o.y, 10)) {
+  if (!blocked(o.f, prevX, o.y, 7)) {
     o.x = prevX;
-    return true;
+    return false;
   }
   o.x = prevX;
   o.y = prevY;
@@ -2498,11 +2563,11 @@ function nearestFree(f, x, y) {
     for (let dx = -r; dx <= r; dx++) for (let dy = -r; dy <= r; dy++) {
       if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
       const q = [base[0] + dx * cell, base[1] + dy * cell];
-      if (!blocked(f, ...q, 11)) opts.push(q);
+      if (!blocked(f, ...q, 8)) opts.push(q);
     }
     if (opts.length) return opts.sort((a, b) => Math.hypot(a[0] - x, a[1] - y) - Math.hypot(b[0] - x, b[1] - y))[0];
   }
-  return null;
+  return [clamp(x, 28, 772), clamp(y, 32, 486)];
 }
 function route(f, sx, sy, tx, ty) {
   const startSafe = findSafeWalkPoint(f, sx, sy);
@@ -2510,15 +2575,13 @@ function route(f, sx, sy, tx, ty) {
   const a = startSafe ? [Math.round(startSafe[0] / cell) * cell, Math.round(startSafe[1] / cell) * cell] : nearestFree(f, sx, sy);
   const b = goalSafe ? [Math.round(goalSafe[0] / cell) * cell, Math.round(goalSafe[1] / cell) * cell] : nearestFree(f, clamp(tx, 25, 775), clamp(ty, 25, 484));
   if (!a || !b) return [];
-  if (blocked(f, a[0], a[1], 10)) {
+  if (blocked(f, a[0], a[1], 8)) {
     const nfA = nearestFree(f, a[0], a[1]);
-    if (!nfA) return [];
-    a[0] = nfA[0]; a[1] = nfA[1];
+    if (nfA) { a[0] = nfA[0]; a[1] = nfA[1]; }
   }
-  if (blocked(f, b[0], b[1], 10)) {
+  if (blocked(f, b[0], b[1], 8)) {
     const nfB = nearestFree(f, b[0], b[1]);
-    if (!nfB) return [];
-    b[0] = nfB[0]; b[1] = nfB[1];
+    if (nfB) { b[0] = nfB[0]; b[1] = nfB[1]; }
   }
   const key = p => p[0] + ',' + p[1], open = [{ p: a, g: 0, f: Math.hypot(a[0] - b[0], a[1] - b[1]) }], came = new Map(), cost = new Map([[key(a), 0]]);
   const dirs = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
@@ -2529,26 +2592,26 @@ function route(f, sx, sy, tx, ty) {
     if (ck === key(b)) { found = cur.p; break; }
     for (const [dx, dy] of dirs) {
       const n = [cur.p[0] + dx * cell, cur.p[1] + dy * cell], nk = key(n);
-      if (blocked(f, ...n, 10)) continue;
-      if (dx && dy && (blocked(f, cur.p[0] + dx * cell, cur.p[1], 10) || blocked(f, cur.p[0], cur.p[1] + dy * cell, 10))) continue;
-      const cagePenalty = isNearCage(f, n[0], n[1]) ? 12 : 0;
+      if (blocked(f, ...n, 8)) continue;
+      if (dx && dy && (blocked(f, cur.p[0] + dx * cell, cur.p[1], 8) || blocked(f, cur.p[0], cur.p[1] + dy * cell, 8))) continue;
+      const cagePenalty = isNearCage(f, n[0], n[1]) ? 10 : 0;
       const ng = cur.g + (dx && dy ? 1.414 : 1) + cagePenalty;
       if (ng >= (cost.get(nk) ?? Infinity)) continue;
       cost.set(nk, ng); came.set(nk, cur.p);
       open.push({ p: n, g: ng, f: ng + Math.hypot(n[0] - b[0], n[1] - b[1]) / cell });
     }
   }
-  if (!found) return [];
+  if (!found) return [b];
   let path = [found], cur = found;
-  while (key(cur) !== key(a)) { cur = came.get(key(cur)); if (!cur) return []; path.push(cur); }
+  while (key(cur) !== key(a)) { cur = came.get(key(cur)); if (!cur) return [b]; path.push(cur); }
   path.reverse();
   const clear = (p, q) => {
-    const n = Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]) / 5);
+    const n = Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]) / 6);
     for (let i = 1; i <= n; i++) {
       const t = i / n;
       const px = p[0] + (q[0] - p[0]) * t;
       const py = p[1] + (q[1] - p[1]) * t;
-      if (blocked(f, px, py, 10) || isNearCage(f, px, py)) return false;
+      if (blocked(f, px, py, 8)) return false;
     }
     return true;
   };
@@ -2566,10 +2629,16 @@ function route(f, sx, sy, tx, ty) {
 }
 function walk(o, x, y, cb, isWander = false) {
   if (o.lying) wake(o);
-  nudgeOutOfCageClearance(o);
+  o.moving = false;
+  o.path = null;
+  o.cb = null;
+  o._isWanderMove = false;
+  if (isNearCage(o.f, o.x, o.y)) {
+    nudgeOutOfCageClearance(o);
+  }
   const safeGoal = findSafeWalkPoint(o.f, x, y);
-  const gx = safeGoal ? safeGoal[0] : clamp(x, 32, 768);
-  const gy = safeGoal ? safeGoal[1] : clamp(y, 36, 484);
+  const gx = safeGoal ? safeGoal[0] : clamp(x, 28, 772);
+  const gy = safeGoal ? safeGoal[1] : clamp(y, 32, 486);
   o.goalX = gx; o.goalY = gy;
   o.stuckTimer = 0;
   o.path = route(o.f, o.x, o.y, gx, gy); o.pathIndex = 0;
@@ -2578,9 +2647,8 @@ function walk(o, x, y, cb, isWander = false) {
     if (nf) { o.path = [nf]; o.pathIndex = 0; }
     else {
       o.moving = false; o.path = null; o._isWanderMove = false;
-      const fallbackCb = o.cb || cb;
       o.cb = null;
-      if (fallbackCb) fallbackCb();
+      if (cb) cb();
       return;
     }
   }
@@ -2657,7 +2725,7 @@ function changeFloor(c, to, x, y, upJob = false, silent = false, portalObj = nul
   if (portalObj && !hasTouchedPortal(c, portalObj)) return;
   if (!getAdjacentStepFloor(c.f, to)) return;
   const safePt = findSafeWalkPoint(to, x, y) || [x, y];
-  c.f = to; c.x = c.tx = safePt[0]; c.y = c.ty = safePt[1]; c.path = null; c.moving = false; c.stuckTimer = 0;
+  c.f = to; c.x = c.tx = safePt[0]; c.y = c.ty = safePt[1]; c.path = null; c.moving = false; c.cb = null; c._isWanderMove = false; c.stuckTimer = 0;
   if (silent) return;
   showFloor(to);
   if (c.id === sel) snapCameraToSelected(false);
@@ -2830,8 +2898,7 @@ bindActionButton($('#musicBtn'), () => {
 bindActionButton($('#timeSpeedBtn'), () => {
   initA();
   fastClock = !fastClock;
-  $('#timeSpeedBtn').textContent = fastClock ? '12x' : '1x';
-  $('#timeSpeedBtn').classList.toggle('fast', fastClock);
+  updateTimeSpeedButton();
   save();
 });
 
@@ -3072,17 +3139,19 @@ function tap(e) {
       }
       if (c.cr) {
         const fl = c.cr.fl || '';
+        const heldEmoji = c.cr.e || '';
         if (fl.includes('h')) {
-          c.nd[0] = clamp(c.nd[0] + 45);
+          const boost = heldEmoji === '🥡' ? 55 : (heldEmoji === '🍔' || heldEmoji === '🍗' ? 50 : 45);
+          c.nd[0] = clamp(c.nd[0] + boost);
           setCarry(c, null);
           c.joyTimer = 1.3;
           softGiggle(c.base);
-          bub(c, 'Yum! 🍽️');
+          bub(c, `Yum ${heldEmoji} 🍽️`);
           ev('eat');
         } else {
-          use(c, fl);
+          use(c, fl, heldEmoji);
           c.anim = 1.1;
-          happy(c);
+          if (!fl.includes('m')) happy(c);
         }
         ui();
       } else {
@@ -3111,10 +3180,11 @@ function tap(e) {
         t.yaw = Math.atan2(c.x - t.x, c.y - t.y);
         c.yaw = Math.atan2(t.x - c.x, t.y - c.y);
         const fl = c.cr ? c.cr.fl : '';
+        const heldEmoji = c.cr ? c.cr.e : '';
         if (c.cr) {
-          use(t, fl);
+          use(t, fl, heldEmoji);
           if (/[hw]/.test(fl)) setCarry(c, null);
-          happy(t);
+          if (!fl.includes('m')) happy(t);
           ui();
           releaseHeldPause(t, 0.95);
           return;
@@ -4054,24 +4124,20 @@ function drawRipplesAndHearts(dt) {
     const prog = 1 - r.life / r.max;
     ctx.save();
     ctx.globalAlpha = r.life / r.max;
-    ctx.strokeStyle = '#ffd166';
-    ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    ctx.ellipse(r.x, r.y, 6 + prog * 18, 3 + prog * 9, 0, 0, Math.PI * 2);
-    ctx.stroke();
+    ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.ellipse(r.x, r.y, 8 + prog * 18, 4 + prog * 9, 0, 0, Math.PI * 2); ctx.stroke();
     ctx.restore();
   }
-
   for (let i = petHearts.length - 1; i >= 0; i--) {
     const h = petHearts[i];
     h.life -= dt;
-    h.y -= dt * 20;
+    h.y -= dt * 24;
     if (h.life <= 0) { petHearts.splice(i, 1); continue; }
     ctx.save();
-    ctx.globalAlpha = Math.min(1, h.life * 1.5);
-    ctx.font = '800 14px sans-serif';
-    ctx.fillStyle = '#ff6b9d';
+    ctx.globalAlpha = Math.min(1, h.life / (h.max * 0.6));
+    ctx.font = '800 15px "Nunito","Segoe UI",sans-serif';
     ctx.textAlign = 'center';
+    ctx.fillStyle = '#ff6b9d';
     ctx.fillText(h.symbol, h.x, h.y);
     ctx.restore();
   }
@@ -4080,173 +4146,173 @@ function drawRipplesAndHearts(dt) {
 function drawBubbles(dt) {
   for (let i = fx.length - 1; i >= 0; i--) {
     const b = fx[i];
-    b.life -= dt;
-    b.y -= dt * 22;
+    b.life -= dt; b.y -= dt * 20;
     if (b.life <= 0) { fx.splice(i, 1); continue; }
-    const alpha = Math.min(1, b.life * 2);
     ctx.save();
-    ctx.globalAlpha = alpha;
-    ctx.font = '800 12px "Nunito","Segoe UI",sans-serif';
-    const w = ctx.measureText(b.text).width + 18;
-    fillRRect(b.x - w / 2, b.y - 16, w, 22, 11, '#ffffff', '#2b1f38', 2);
-    ctx.fillStyle = '#2b1f38';
-    ctx.textAlign = 'center';
-    ctx.fillText(b.text, b.x, b.y - 1);
+    ctx.globalAlpha = Math.min(1, b.life / 0.35);
+    ctx.font = '800 13px "Nunito","Segoe UI",sans-serif';
+    const w = Math.max(44, ctx.measureText(b.text).width + 20);
+    const bx = clamp(b.x - w / 2, 12, WORLD_W - w - 12);
+    const by = clamp(b.y - 24, 10, WORLD_H - 36);
+    fillRRect(bx, by, w, 26, 13, '#fffdf9', '#2b1f38', 2);
+    ctx.fillStyle = '#2b1f38'; ctx.textAlign = 'center';
+    ctx.fillText(b.text, bx + w / 2, by + 17);
     ctx.restore();
   }
 }
 
-/* Main Loop */
-let lastTime = performance.now();
-function loop(now) {
-  const dt = Math.min((now - lastTime) / 1000, 0.05);
-  lastTime = now;
-  const tm = now / 1000;
+function render(dt, tm) {
   const paused = isGamePaused();
-
-  if (!document.hidden && !paused) {
-    advanceGameMinutes(dt * (fastClock ? 12 : 1));
-    weatherTimer += dt * (fastClock ? 6 : 1);
-    if (weatherTimer >= 95) {
-      weatherTimer = 0;
-      weatherIndex = (weatherIndex + 1) % WEATHER_MODES.length;
-    }
+  if (!paused) {
+    const allAsleep = areAllCharactersInBed();
+    const clockRate = allAsleep ? 20 : (fastClock ? 12 : 1);
+    updateTimeSpeedButton();
+    advanceGameMinutes(dt * 1.5 * clockRate);
     updateDigitalClock();
     syncDinnerPlates();
     syncSleepwearRoutine();
     syncBedtimeSchedule(false);
+
+    weatherTimer += dt;
+    if (weatherTimer >= 42) {
+      weatherTimer = 0;
+      weatherIndex = (weatherIndex + 1) % WEATHER_MODES.length;
+      updateDigitalClock();
+    }
     playWeatherAmbiance(dt);
 
     if (tvGlowTimer > 0) tvGlowTimer = Math.max(0, tvGlowTimer - dt);
     if (kitchenSteamTimer > 0) {
       kitchenSteamTimer = Math.max(0, kitchenSteamTimer - dt);
       if (Math.random() < 0.45) {
-        steamPuffs.push({ x: 225 + (Math.random() - 0.5) * 90, y: 138, r: 4 + Math.random() * 4, life: 1.1, max: 1.1 });
+        steamPuffs.push({ x: 165 + Math.random() * 25, y: 34, r: 4 + Math.random() * 4, life: 1.2, max: 1.2 });
       }
     }
     for (let i = steamPuffs.length - 1; i >= 0; i--) {
       const sp = steamPuffs[i];
-      sp.life -= dt;
-      sp.y -= dt * 16;
-      sp.r += dt * 4;
+      sp.life -= dt; sp.y -= dt * 16; sp.r += dt * 3;
       if (sp.life <= 0) steamPuffs.splice(i, 1);
     }
 
     movers.forEach(o => {
       if (o.anim > 0) o.anim = Math.max(0, o.anim - dt);
-      if (o.joyTimer > 0) o.joyTimer = Math.max(0, o.joyTimer - dt);
+      if ((o.joyTimer || 0) > 0) o.joyTimer = Math.max(0, o.joyTimer - dt);
+      if (o.heldPaused) {
+        o.moving = false;
+        o.path = null;
+        return;
+      }
       if (o.resumeTimer > 0) {
         o.resumeTimer = Math.max(0, o.resumeTimer - dt);
-        if (o.resumeTimer === 0 && !o.heldPaused && !o.moving && !o.lying) {
-          if (o.id !== sel && o.kid === undefined) triggerPetWanderStep(o, true);
-          else if (o.id !== sel && !o.pendingOutfitTarget) triggerWanderStep(o, true);
+        if (o.resumeTimer === 0 && !o.moving) {
+          if (o.id === undefined) triggerPetWanderStep(o, true);
+          else if (o.id !== sel && !o.lying) triggerWanderStep(o, true);
         }
       }
+      if (!o.moving) return;
 
-      if (o.moving && o.path && o.path.length) {
-        const prevX = o.x, prevY = o.y;
-        const [wx, wy] = o.path[o.pathIndex];
-        const dx = wx - o.x, dy = wy - o.y, d = Math.hypot(dx, dy);
-        if (d < 4) {
-          o.x = wx; o.y = wy;
-          o.pathIndex++;
-          if (o.pathIndex >= o.path.length) {
-            o.moving = false; o.path = null; o.stuckTimer = 0;
-            const wasWander = Boolean(o._isWanderMove);
+      const prevX = o.x, prevY = o.y;
+      const dx = o.tx - o.x, dy = o.ty - o.y, d = Math.hypot(dx, dy);
+      const step = o.sp * dt;
+      if (d <= step) {
+        const nextX = o.tx, nextY = o.ty;
+        o.x = nextX;
+        o.y = nextY;
+        const hitWall = constrainToFloor(o, prevX, prevY);
+        if (hitWall) {
+          o.stuckTimer = (o.stuckTimer || 0) + dt;
+          if (o.stuckTimer < 0.9) {
+            o.x = prevX;
+            o.y = prevY;
+            return;
+          }
+          o.stuckTimer = 0;
+          o.moving = false;
+          o.path = null;
+          o._isWanderMove = false;
+          const cb = o.cb;
+          o.cb = null;
+          if (cb) cb();
+          return;
+        }
+        o.stuckTimer = 0;
+        o.pathIndex++;
+        if (o.path && o.pathIndex < o.path.length) {
+          o.tx = o.path[o.pathIndex][0];
+          o.ty = o.path[o.pathIndex][1];
+          o.yaw = Math.atan2(o.tx - o.x, o.ty - o.y);
+        } else {
+          o.moving = false;
+          o.path = null;
+          o._isWanderMove = false;
+          const cb = o.cb;
+          o.cb = null;
+          if (cb) cb();
+        }
+      } else if (d > 0.001) {
+        o.yaw = Math.atan2(dx, dy);
+        o.x += dx / d * step;
+        o.y += dy / d * step;
+        const hitWall = constrainToFloor(o, prevX, prevY);
+        if (hitWall) {
+          o.stuckTimer = (o.stuckTimer || 0) + dt;
+          if (o.stuckTimer >= 0.9) {
+            o.stuckTimer = 0;
+            o.moving = false;
+            o.path = null;
             o._isWanderMove = false;
-            const cb = o.cb; o.cb = null;
+            const cb = o.cb;
+            o.cb = null;
             if (cb) cb();
-            if (wasWander && o.id !== sel && !o.lying && !o.moving && !o.pendingOutfitTarget) {
-              o.resumeTimer = o.kid === undefined ? 1.4 : 1.9;
-            }
-          } else {
-            o.tx = o.path[o.pathIndex][0];
-            o.ty = o.path[o.pathIndex][1];
           }
         } else {
-          const step = Math.min(d, o.sp * dt);
-          o.x += dx / d * step;
-          o.y += dy / d * step;
-          const hitWall = constrainToFloor(o, prevX, prevY);
-          const movedDist = Math.hypot(o.x - prevX, o.y - prevY);
-          if (movedDist < step * 0.35 || hitWall) {
-            o.stuckTimer = (o.stuckTimer || 0) + dt;
-            if (o.stuckTimer > 0.32) {
-              o.stuckTimer = 0;
-              if (nudgeOutOfCageClearance(o)) {
-                if (o.goalX !== undefined && o.goalY !== undefined) {
-                  o.path = route(o.f, o.x, o.y, o.goalX, o.goalY);
-                  o.pathIndex = 0;
-                }
-              } else {
-                const safePt = findSafeWalkPoint(o.f, o.x, o.y);
-                if (safePt) { o.x = safePt[0]; o.y = safePt[1]; }
-                o.moving = false; o.path = null; o._isWanderMove = false;
-                const cb = o.cb; o.cb = null;
-                if (cb) cb();
-              }
-            }
-          } else {
-            o.stuckTimer = 0;
-          }
-          o.yaw = Math.atan2(dx, dy);
+          o.stuckTimer = 0;
         }
       }
-      if (nudgeOutOfCageClearance(o)) {
-        ui();
+    });
+
+    const activeChar = C[sel];
+    if (activeChar) {
+      if (cam.fly) {
+        cam.fly.elapsed += dt;
+        const rawT = Math.min(1, cam.fly.elapsed / cam.fly.duration);
+        const easedT = easeInOutCubic(rawT);
+        const destPt = getCharCameraTarget(activeChar);
+
+        if (!cam.fly.switchedFloor && rawT >= 0.5) {
+          cam.fly.switchedFloor = true;
+          if (view !== activeChar.f) showFloor(activeChar.f);
+        }
+
+        const midArcY = Math.min(cam.fly.fromY, destPt.y) - 36;
+        const invT = 1 - easedT;
+        cam.x = invT * invT * cam.fly.fromX + 2 * invT * easedT * ((cam.fly.fromX + destPt.x) * 0.5) + easedT * easedT * destPt.x;
+        cam.y = invT * invT * cam.fly.fromY + 2 * invT * easedT * midArcY + easedT * easedT * destPt.y;
+        cam.tx = destPt.x;
+        cam.ty = destPt.y;
+
+        if (rawT >= 1) {
+          cam.fly = null;
+          if (view !== activeChar.f) showFloor(activeChar.f);
+          cam.x = cam.tx = destPt.x;
+          cam.y = cam.ty = destPt.y;
+        }
+      } else {
+        if (view !== activeChar.f) showFloor(activeChar.f);
+        const targetPt = getCharCameraTarget(activeChar);
+        cam.tx = targetPt.x;
+        cam.ty = targetPt.y;
+        const followLerp = Math.min(1, dt * 9);
+        cam.x += (cam.tx - cam.x) * followLerp;
+        cam.y += (cam.ty - cam.y) * followLerp;
       }
-    });
-
-    Object.values(G).forEach(gp => {
-      if (gp.anim > 0) gp.anim = Math.max(0, gp.anim - dt);
-    });
+    }
   }
 
-  /* Locked Follow Camera onto Selected Character */
-  const activeChar = C[sel];
-  if (cam.fly) {
-    cam.fly.elapsed += dt;
-    const rawT = clamp(cam.fly.elapsed / cam.fly.duration, 0, 1);
-    const t = easeInOutCubic(rawT);
-    const targetPt = getCharCameraTarget(activeChar);
-
-    if (!cam.fly.switchedFloor && rawT >= 0.45) {
-      cam.fly.switchedFloor = true;
-      showFloor(activeChar.f);
-      cam.fly.fromX = targetPt.x;
-      cam.fly.fromY = targetPt.y;
-    }
-
-    const curX = cam.fly.fromX + (targetPt.x - cam.fly.fromX) * t;
-    const curY = cam.fly.fromY + (targetPt.y - cam.fly.fromY) * t;
-    cam.x = cam.tx = curX;
-    cam.y = cam.ty = curY;
-
-    if (rawT >= 1) {
-      cam.fly = null;
-      showFloor(activeChar.f);
-      const finalPt = getCharCameraTarget(activeChar);
-      cam.x = cam.tx = finalPt.x;
-      cam.y = cam.ty = finalPt.y;
-    }
-  } else if (activeChar) {
-    if (view !== activeChar.f) {
-      showFloor(activeChar.f);
-    }
-    const targetPt = getCharCameraTarget(activeChar);
-    const followFactor = 1 - Math.exp(-12 * dt);
-    cam.x += (targetPt.x - cam.x) * followFactor;
-    cam.y += (targetPt.y - cam.y) * followFactor;
-    cam.tx = targetPt.x;
-    cam.ty = targetPt.y;
-  }
-
-  updateCanvasSize();
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   ctx.save();
   ctx.scale(dpr, dpr);
-  ctx.fillStyle = '#1e192b';
-  ctx.fillRect(0, 0, viewW, viewH);
+  ctx.clearRect(0, 0, viewW, viewH);
 
   const s = cam.baseScale * cam.zoom;
   ctx.translate(viewW / 2, viewH / 2 + 12);
@@ -4257,60 +4323,53 @@ function loop(now) {
   else if (view === 'down') drawDownstairs(tm);
   else drawUpstairs(tm);
 
-  drawPortals();
   drawItems(tm);
+  drawRipplesAndHearts(paused ? 0 : dt);
 
-  if (view === 'down') {
-    Object.values(G).forEach(gp => drawGuineaPig(gp, tm));
-  }
-
-  /* Indoor lighting under lamps & curtains so characters always layer over curtains and lamps */
-  drawIndoorLighting();
-  drawLamps();
-  drawWindowsAndCurtains();
-
-  /* Characters, cats, and guinea pigs drawn on top of lamps and curtains */
   const drawables = [];
   if (view === 'down') {
-    Object.values(G).forEach(gp => drawables.push({ y: gp.y, draw: () => drawGuineaPig(gp, tm) }));
+    Object.values(G).forEach(gp => drawables.push({ y: gp.y, fn: () => drawGuineaPig(gp, tm) }));
   }
   PETS.forEach(p => {
-    if (p.f === view) drawables.push({ y: p.y, draw: () => drawCat(p, tm) });
+    if (p.f === view) drawables.push({ y: p.y, fn: () => drawCat(p, tm) });
   });
   CH.forEach(c => {
-    if (c.f === view) drawables.push({ y: c.y, draw: () => drawChibi(c, tm) });
+    if (c.f === view && !c.bathing) drawables.push({ y: c.y, fn: () => drawChibi(c, tm) });
   });
-  drawables.sort((a, b) => a.y - b.y).forEach(d => d.draw());
+  drawables.sort((a, b) => a.y - b.y);
+  drawables.forEach(d => d.fn());
 
-  drawWeatherOverlay(tm);
-
-  const outdoorTint = getOutdoorTint();
-  if (outdoorTint && view === 'garden') {
-    ctx.save();
-    ctx.fillStyle = `rgba(${outdoorTint.r}, ${outdoorTint.g}, ${outdoorTint.b}, ${outdoorTint.a.toFixed(3)})`;
-    fillRRect(-600, -400, 2000, 1300);
-    ctx.restore();
+  if (bathCharacter && view === 'down') {
+    drawChibi(bathCharacter, tm);
   }
 
-  drawRipplesAndHearts(dt);
-  drawBubbles(dt);
+  drawIndoorLighting();
+  drawWindowsAndCurtains();
+  drawLamps();
+  drawPortals();
+  drawWeatherOverlay(tm);
+  drawBubbles(paused ? 0 : dt);
 
   ctx.restore();
+}
+
+let last = performance.now();
+function loop(now) {
+  const dt = Math.min(0.05, (now - last) / 1000);
+  last = now;
+  render(dt, now / 1000);
   requestAnimationFrame(loop);
 }
 
-/* Boot */
-renderSelfies();
+/* Initial Boot */
 updateCanvasSize();
+renderSelfies();
+updateRotatingHint();
 updateDigitalClock();
 refreshStartMenuSaveUI();
-updateRotatingHint();
-const initialSave = readSavedData();
-if (initialSave) {
-  applySavedData(initialSave);
-} else {
-  resetWorldEntities();
-}
+showFloor('down');
+snapCameraToSelected(true);
+ui();
 initWandering();
 requestAnimationFrame(loop);
 })();
